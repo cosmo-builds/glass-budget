@@ -989,6 +989,11 @@
                   <button class="zbtn" type="button" id="startFreshBtn">Start fresh — clear to 0</button>
                 </div>
                 <div class="panel" style="margin-top:14px">
+                  <button class="setrow" type="button" id="importCsvBtn" data-search="import dime csv upload transactions bring in">
+                    <span class="smeta"><span class="sname">Import from Dime (CSV)</span><span class="ssub">Pick your Dime export — duplicates are skipped</span></span>
+                    <span class="chev">›</span>
+                  </button>
+                  <input id="importCsvInput" type="file" accept=".csv,text/csv" hidden aria-label="Choose Dime CSV file to import" />
                   <button class="setrow" type="button" id="exportCsvBtn" data-search="export csv spreadsheet download transactions">
                     <span class="smeta"><span class="sname">Export transactions (CSV)</span><span class="ssub">Opens in Excel, Numbers or Sheets</span></span>
                     <span class="chev">›</span>
@@ -1121,8 +1126,14 @@
     wallet:    '<rect x="3.5" y="6.5" width="17" height="12" rx="2.5"/><path d="M3.5 10h17M16.5 14.8h.01"/>',
     cash:      '<rect x="3" y="7" width="18" height="11" rx="2"/><circle cx="12" cy="12.5" r="2.8"/><path d="M6.2 10.2h.01M17.8 14.8h.01"/>'
   };
+  var ICON_ALIAS = {
+    petrol: "transport", parking: "car", "car-maintenance": "car", movies: "fun",
+    game: "fun", subscriptions: "bills", "saving-in-ruya": "bank", recharge: "bills",
+    miscellaneous: "wallet", perfume: "shopping", trip: "transport",
+    "due-money-pay-later": "bills", ct: "wallet"
+  };
   function icon(name) {
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || ICONS.food) + "</svg>";
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || ICONS[ICON_ALIAS[name]] || ICONS.wallet) + "</svg>";
   }
 
   var CATS = {
@@ -1216,7 +1227,7 @@
     return '<div class="tx" data-tx="' + t.id + '" role="button" tabindex="0" aria-label="' + esc(t.name) + ", " + (pos ? "plus " : "minus ") + fmt(t.amount) + '">' +
       '<span class="disc-ic" aria-hidden="true">' + icon(t.cat) + "</span>" +
       '<span class="meta"><span class="name">' + esc(t.name) + (t.recur ? ' <span style="color:var(--gold)">↻</span>' : "") + "</span>" +
-      '<span class="sub">' + c.label + " · " + t.time + "</span></span>" +
+      '<span class="sub">' + esc(c.label) + " · " + esc(t.time || "") + "</span></span>" +
       '<span class="amt' + (pos ? " pos" : "") + '">' + (pos ? "+" : "−") + fmtShort(t.amount) + "</span>" +
       (deletable ? '<button class="del" type="button" data-del="' + t.id + '" aria-label="Delete ' + esc(t.name) + '">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m3 0-1 13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1L6 7"/></svg></button>' : "") +
@@ -1856,7 +1867,7 @@
   function renderCats() {
     $("catGrid").innerHTML = ADD_CATS.map(function (k) {
       return '<button class="cat" type="button" data-cat="' + k + '" aria-pressed="' + (state.cat === k) + '">' +
-        '<span class="disc-ic">' + icon(k) + "</span>" + CATS[k].label + "</button>";
+        '<span class="disc-ic">' + icon(k) + "</span>" + esc(CATS[k].label) + "</button>";
     }).join("");
     document.querySelectorAll("[data-cat]").forEach(function (b) {
       b.addEventListener("click", function () { state.cat = b.dataset.cat; renderCats(); });
@@ -2187,6 +2198,138 @@
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
   }
+  /* ---------- import (Dime CSV export) ---------- */
+  function parseCsv(text) {
+    var rows = [], row = [], cell = "", inQuotes = false, i, ch;
+    text = String(text || "").replace(/^\uFEFF/, "");
+    for (i = 0; i < text.length; i++) {
+      ch = text.charAt(i);
+      if (inQuotes) {
+        if (ch === '"') {
+          if (text.charAt(i + 1) === '"') { cell += '"'; i++; } else inQuotes = false;
+        } else cell += ch;
+      } else if (ch === '"') inQuotes = true;
+      else if (ch === ",") { row.push(cell); cell = ""; }
+      else if (ch === "\n" || ch === "\r") {
+        if (ch === "\r" && text.charAt(i + 1) === "\n") i++;
+        row.push(cell); cell = "";
+        if (row.length > 1 || row[0].trim() !== "") rows.push(row);
+        row = [];
+      } else cell += ch;
+    }
+    row.push(cell);
+    if (row.length > 1 || row[0].trim() !== "") rows.push(row);
+    return rows;
+  }
+  function slugify(label) {
+    return label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "miscellaneous";
+  }
+  function ensureCategory(label) {
+    var key = slugify(label);
+    if (!CATS[key]) {
+      CATS[key] = { label: label, color: catColor(key) };
+      if (ADD_CATS.indexOf(key) === -1) ADD_CATS.push(key);
+    }
+    return key;
+  }
+  function ensureAccount(rawName) {
+    var name = (rawName || "").trim();
+    if (!name) return "";
+    if (/^mbank$/i.test(name)) name = "Mbank UAE";
+    var existing = ACCOUNTS.filter(function (a) { return a.name.toLowerCase() === name.toLowerCase(); })[0];
+    if (existing) return existing.name;
+    ACCOUNTS.push({ name: name, sub: "Imported from Dime", icon: "bank" });
+    if (!SET.defaultAccount) SET.defaultAccount = name;
+    return name;
+  }
+  function txTimeMinutes(t) {
+    var m = /^(\d{1,2}):(\d{2})\s*(am|pm)$/i.exec(t.time || "");
+    if (!m) return 0;
+    var h = (+m[1]) % 12;
+    if (/pm/i.test(m[3])) h += 12;
+    return h * 60 + (+m[2]);
+  }
+  function importDimeCsv(text) {
+    var rows = parseCsv(text);
+    if (rows.length < 2) return { error: true };
+    var header = rows[0].map(function (h) { return h.trim().toLowerCase(); });
+    var col = {};
+    ["date", "note", "amount", "category", "type", "currency", "account"].forEach(function (name) {
+      col[name] = header.indexOf(name);
+    });
+    if (col.date === -1 || col.amount === -1 || col.type === -1) return { error: true };
+    var cellAt = function (r, idx) { return idx === -1 || r[idx] == null ? "" : String(r[idx]).trim(); };
+
+    /* duplicates already present: same date+time+amount+category.
+       Counted, so two identical spends in one file both come in,
+       while re-importing the same file adds nothing. */
+    var present = {};
+    txs.forEach(function (t) {
+      var k = (t.date || "") + "|" + (t.time || "") + "|" + (+t.amount).toFixed(2) + "|" + t.cat;
+      present[k] = (present[k] || 0) + 1;
+    });
+
+    var imported = 0, duplicates = 0, skipped = 0;
+    rows.slice(1).forEach(function (r) {
+      var rawDate = cellAt(r, col.date);
+      var dm = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?/.exec(rawDate);
+      var amt = parseFloat(cellAt(r, col.amount).replace(/[^0-9.\-]/g, ""));
+      var type = cellAt(r, col.type).toLowerCase();
+      if (!dm || !(Math.abs(amt) > 0) || (type !== "expense" && type !== "income")) { skipped++; return; }
+
+      var date = dm[1] + "-" + dm[2] + "-" + dm[3];
+      var hh24 = dm[4] ? +dm[4] : 12, mm = dm[5] || "00";
+      var ampm = hh24 >= 12 ? "pm" : "am";
+      var time = (hh24 % 12 || 12) + ":" + mm + " " + ampm;
+      var signed = type === "income" ? Math.abs(amt) : -Math.abs(amt);
+
+      var catLabel = cellAt(r, col.category);
+      var cat = catLabel ? ensureCategory(catLabel)
+        : (type === "income" ? "income" : ensureCategory("Miscellaneous"));
+      var note = cellAt(r, col.note);
+      var name = note || catLabel || (type === "income" ? "Income" : "Miscellaneous");
+
+      var key = date + "|" + time + "|" + signed.toFixed(2) + "|" + cat;
+      if (present[key] > 0) { present[key]--; duplicates++; return; }
+
+      txs.push({
+        id: nextId++, name: name, cat: cat, date: date,
+        amount: Math.round(signed * 100) / 100,
+        account: ensureAccount(cellAt(r, col.account)),
+        day: "", time: time, recur: false
+      });
+      imported++;
+    });
+
+    if (imported) {
+      txs.sort(function (a, b) {
+        if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+        return txTimeMinutes(b) - txTimeMinutes(a);
+      });
+      renderCats(); renderAll(); feedback();
+    }
+    return { imported: imported, duplicates: duplicates, skipped: skipped };
+  }
+  $("importCsvBtn").addEventListener("click", function () { $("importCsvInput").click(); });
+  $("importCsvInput").addEventListener("change", function (e) {
+    var file = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var res = importDimeCsv(reader.result);
+      if (res.error) { toast("Couldn't read that CSV — pick your Dime export"); return; }
+      if (!res.imported && res.duplicates) {
+        toast("Already imported — " + res.duplicates + " duplicates skipped");
+      } else {
+        toast("Imported " + res.imported + " transaction" + (res.imported === 1 ? "" : "s") +
+          (res.duplicates ? " · " + res.duplicates + " duplicates skipped" : ""));
+      }
+    };
+    reader.onerror = function () { toast("Couldn't read that file"); };
+    reader.readAsText(file);
+  });
+
   $("exportCsvBtn").addEventListener("click", function () {
     var rows = [["Day", "Name", "Category", "Amount", "Currency"]];
     txs.forEach(function (t) {
