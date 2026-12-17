@@ -1,0 +1,31 @@
+workflows:
+  ios-unsigned:
+    name: iOS Unsigned IPA
+    max_build_duration: 60
+    environment:
+      xcode: latest
+    scripts:
+      - name: Install XcodeGen
+        script: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          xcodegen --version
+      - name: Generate Xcode project
+        script: xcodegen generate
+      - name: Build unsigned app
+        script: |
+          xcodebuild -project GlassBudget.xcodeproj -scheme GlassBudget -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' build
+      - name: Package unsigned IPA
+        script: |
+          set -e
+          APP_PATH=$(find build/Build/Products -name 'GlassBudget.app' -type d | head -n 1)
+          echo "App path: $APP_PATH"
+          test -n "$APP_PATH"
+          rm -rf Payload GlassBudget-unsigned.ipa
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -r GlassBudget-unsigned.ipa Payload
+          ls -lh GlassBudget-unsigned.ipa
+    artifacts:
+      - GlassBudget-unsigned.ipa
