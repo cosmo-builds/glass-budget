@@ -72,7 +72,7 @@
   .app { position: relative; z-index: 10; height: 100%; display: flex; flex-direction: column; }
   .scroll {
     flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: none;
-    padding: calc(16px + env(safe-area-inset-top, 0px)) max(22px, env(safe-area-inset-right, 0px)) 122px max(22px, env(safe-area-inset-left, 0px));
+    padding: calc(16px + env(safe-area-inset-top, 0px)) max(22px, env(safe-area-inset-right, 0px)) 104px max(22px, env(safe-area-inset-left, 0px));
     overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
   }
   .scroll::-webkit-scrollbar { display: none; }
@@ -403,25 +403,6 @@
   .ins-empty .serif { font-family:var(--serif); font-size:21px; text-transform:lowercase; display:block; margin-bottom:7px; }
   .ins-empty p { margin:0; color:var(--ink-50); font-size:13px; font-weight:600; }
 
-  /* donut variants A/B — comparison preview */
-  .donut-variants { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
-  .dvariant { border:1px solid var(--edge-soft); background:rgba(255,255,255,.02); border-radius:18px; padding:16px 10px 14px; color:var(--ink); text-align:center; transition:border-color .2s ease, background .2s ease; }
-  .dvariant[aria-pressed="true"] { border-color:var(--gold); background:rgba(255,255,255,.045); }
-  .dvariant .vlab { display:flex; align-items:center; justify-content:center; gap:8px; font-size:10px; font-weight:800; letter-spacing:.24em; text-transform:uppercase; color:var(--ink-50); }
-  .dvariant .vlab .pick { width:18px; height:18px; border-radius:50%; border:1px solid var(--edge); display:grid; place-items:center; font-size:10px; color:transparent; }
-  .dvariant[aria-pressed="true"] .vlab { color:#fff; }
-  .dvariant[aria-pressed="true"] .vlab .pick { background:var(--gold); border-color:var(--gold); color:#0a0a0a; }
-  .dvariant .ring { display:block; position:relative; width:138px; height:138px; margin:14px auto 0; }
-  .dvariant .ring svg { display:block; transform:rotate(-90deg); }
-  .dvariant .centre { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:62%; display:flex; flex-direction:column; align-items:center; text-align:center; }
-  .dvariant .centre .cur { font-size:8.5px; font-weight:800; letter-spacing:.28em; color:var(--ink-30); text-transform:uppercase; }
-  .dvariant .centre b { font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums; white-space:nowrap; line-height:1.2; margin-top:2px; }
-  .dvariant .centre .cnt { font-family:var(--serif); font-weight:600; font-size:30px; line-height:1; }
-  .dvariant .centre .cntlab { font-size:8.5px; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--ink-30); margin-top:5px; }
-  .dvariant .vcap { display:block; margin-top:14px; font-size:11.5px; font-weight:600; color:var(--ink-50); line-height:1.5; min-height:34px; }
-  .dvariant .vtotal { display:block; margin-top:14px; font-size:16px; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums; white-space:nowrap; }
-  .dvariant .vtotal small { font-size:10px; font-weight:800; letter-spacing:.12em; color:var(--ink-30); vertical-align:5px; }
-  .dvariant .vsub { display:block; font-size:11.5px; font-weight:600; color:var(--ink-50); margin-top:3px; }
   /* insight sheet */
   .ins-sheet { z-index:65; }
   .ins-sheet .sheet-top { position:relative; display:flex; align-items:center; justify-content:center; min-height:44px; margin-bottom:8px; }
@@ -447,7 +428,7 @@
   .tabbar {
     position: absolute; z-index: 40;
     left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px));
-    bottom: calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    bottom: max(10px, calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) - 12px));
     height: 70px; border-radius: 24px; padding: 6px;
     display: flex; align-items: stretch;
     background: rgba(18,18,20,.92);
@@ -493,7 +474,7 @@
     border-top: 1px solid var(--edge);
     box-shadow: 0 -30px 70px rgba(0,0,0,.8);
     transform: translateY(105%); transition: transform .5s cubic-bezier(.3,1.15,.35,1);
-    max-height: calc(100% - 64px); overflow-y: auto; scrollbar-width: none;
+    max-height: calc(100% - 64px); overflow-y: auto; overflow-x: hidden; scrollbar-width: none;
   }
   .sheet::-webkit-scrollbar { display: none; }
   .sheet.show { transform: none; }
@@ -531,13 +512,18 @@
   .field input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: #fff; font-size: 15px; font-weight: 600; min-height: 48px; }
   .field input::placeholder { color: var(--ink-30); }
   .sheet .lbl2 { font-size: 10.5px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--ink-50); margin: 24px 0 14px; }
-  .catgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px 6px; }
+  .catgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 8px; width: 100%; }
   .cat {
-    border: 0; background: none; padding: 4px 0; min-height: 72px;
+    border: 0; background: none; padding: 2px 0; min-height: 76px; min-width: 0;
     display: flex; flex-direction: column; align-items: center; gap: 8px;
-    font-size: 9.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
     color: var(--ink-30); transition: color .2s ease;
   }
+  .cat .catlab { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.3; }
+  .cat.newcat-tile { color: var(--ink-70); }
+  .cat.newcat-tile .disc-ic { border-style: dashed; background: transparent; color: var(--ink-70); font-size: 22px; font-weight: 400; }
+  .cat-empty { text-align: center; color: var(--ink-50); font-size: 13.5px; font-weight: 600; line-height: 1.6; padding: 6px 14px 2px; }
+  .cat-empty b { color: #fff; }
   .cat .disc-ic { width: 50px; height: 50px; transition: all .22s ease; }
   .cat .disc-ic svg { width: 22px; height: 22px; }
   .cat[aria-pressed="true"] { color: #fff; }
@@ -562,7 +548,7 @@
   .cta.income:active { box-shadow: 0 0 0 rgba(61,220,151,.32); }
 
   .toast {
-    position: absolute; z-index: 70; left: 50%; bottom: calc(102px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); transform: translate(-50%, 14px);
+    position: absolute; z-index: 70; left: 50%; bottom: calc(92px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) * 0.5); transform: translate(-50%, 14px);
     display: flex; align-items: center; gap: 10px; white-space: nowrap; max-width: calc(100% - 40px);
     padding: 13px 19px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
     color: #0a0a0a; background: #fff;
@@ -678,6 +664,115 @@
   .auto-url { margin-top: 6px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid var(--edge-soft); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.6; color: var(--ink-90); overflow-wrap: anywhere; }
   .copybtn { width: 100%; margin-top: 12px; border: 0; border-radius: 8px; padding: 15px; min-height: 50px; background: #fff; color: #0a0a0a; font-size: 11.5px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; box-shadow: 4px 4px 0 rgba(255,255,255,.28); transition: transform .12s ease, box-shadow .12s ease; }
   .copybtn:active { transform: translate(4px, 4px); box-shadow: none; }
+
+  /* ---------- dime-style logger ---------- */
+  .logger {
+    position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column;
+    background: radial-gradient(560px 340px at 50% -8%, rgba(255,255,255,.09), transparent 65%), var(--black);
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 18px calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    transform: translateY(103%);
+    transition: transform .5s cubic-bezier(.3,1.15,.35,1);
+    overflow: hidden;
+  }
+  .logger.show { transform: none; }
+  .log-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .log-round {
+    flex: 0 0 auto; width: 52px; height: 52px; min-height: 52px; border-radius: 50%;
+    border: 1px solid var(--edge-soft); background: rgba(255,255,255,.14); color: #fff;
+    display: grid; place-items: center; transition: all .2s ease;
+  }
+  .log-round svg { width: 22px; height: 22px; }
+  .log-round:active { transform: scale(.92); }
+  .log-round[aria-checked="true"] { background: #fff; color: #0a0a0a; border-color: #fff; }
+  .log-seg { display: flex; padding: 4px; border-radius: 999px; border: 1px solid var(--edge-soft); background: rgba(255,255,255,.14); }
+  .log-seg button {
+    border: 0; background: none; color: var(--ink-70); padding: 10px 20px; border-radius: 999px;
+    min-height: 44px; font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; transition: all .25s ease;
+  }
+  .log-seg button[aria-pressed="true"] { background: #fff; color: #0a0a0a; }
+  .log-mid { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 0; }
+  .log-amount { position: relative; width: 100%; display: flex; align-items: baseline; justify-content: center; gap: 12px; }
+  .log-amount .cur { font-size: clamp(32px, 10vw, 50px); font-weight: 700; letter-spacing: -.02em; color: var(--ink-50); }
+  .log-amount .amt-num { font-size: clamp(46px, 14vw, 68px); font-weight: 800; letter-spacing: -.04em; line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .log-back {
+    position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+    width: 48px; height: 48px; min-height: 48px; border-radius: 50%;
+    border: 1px solid var(--edge-soft); background: rgba(255,255,255,.1); color: var(--ink-70);
+    display: grid; place-items: center; transition: all .15s ease;
+  }
+  .log-back svg { width: 22px; height: 22px; }
+  .log-back:active { transform: translateY(-50%) scale(.9); background: rgba(255,255,255,.2); color: #fff; }
+  .log-note { display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 20px; color: var(--ink-50); max-width: 92%; }
+  .log-note svg { width: 20px; height: 20px; flex: 0 0 auto; }
+  .log-note input {
+    border: 0; outline: 0; background: none; color: #fff; text-align: left;
+    font-size: 18px; font-weight: 700; width: min(190px, 56vw); min-height: 42px; padding: 0;
+  }
+  .log-note input::placeholder { color: var(--ink-30); }
+  .logger .cathint { text-align: center; max-width: 92%; }
+  .hintbtn { border: 0; background: none; padding: 2px; min-height: 32px; color: var(--gold); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+  .log-meta { text-align: center; margin-bottom: 14px; }
+  .log-when { font-size: 15.5px; font-weight: 700; color: var(--ink-70); }
+  .log-selectors { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+  .log-sel {
+    display: inline-flex; align-items: center; gap: 8px; border: 0; background: none;
+    color: var(--ink-70); font-size: 16.5px; font-weight: 700; padding: 8px 4px; min-height: 44px; max-width: 47%;
+  }
+  .log-sel .sellab { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .log-sel svg { width: 20px; height: 20px; flex: 0 0 auto; }
+  .log-sel.set { color: #fff; }
+  .log-sel.need { color: var(--gold); }
+  .log-dot { color: var(--ink-30); font-weight: 800; }
+  .keypad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .key {
+    border: 1px solid var(--edge-soft); background: rgba(255,255,255,.14); color: #fff;
+    border-radius: 26px; height: clamp(58px, 9.5dvh, 78px); min-height: 58px;
+    font-size: 30px; font-weight: 600; display: grid; place-items: center;
+    transition: transform .1s ease, background .15s ease, opacity .2s ease;
+    -webkit-user-select: none; user-select: none; touch-action: manipulation;
+  }
+  .key:active { transform: scale(.96); background: rgba(255,255,255,.26); }
+  .key.save { background: #fff; color: #0a0a0a; border-color: #fff; }
+  .key.save:active { background: #fff; }
+  .key.save:disabled { opacity: .32; }
+  .key.save svg { width: 34px; height: 34px; }
+  @media (max-height: 720px) {
+    .key { height: 54px; min-height: 54px; font-size: 24px; border-radius: 20px; }
+    .log-round { width: 46px; height: 46px; min-height: 46px; }
+    .log-note { margin-top: 12px; }
+    .log-meta { margin-bottom: 10px; }
+  }
+  .pickpanel {
+    position: absolute; inset: 0; z-index: 5; overflow-y: auto; overflow-x: hidden; scrollbar-width: none;
+    background: radial-gradient(560px 340px at 50% -8%, rgba(255,255,255,.09), transparent 65%), var(--black);
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 22px calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  }
+  .pickpanel::-webkit-scrollbar { display: none; }
+  .pickpanel[hidden] { display: none; }
+  .pick-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+  .pick-top h3 { margin: 0; font-family: var(--serif); font-weight: 600; text-transform: lowercase; font-size: 26px; }
+  .newcat { margin-top: 28px; padding: 18px; border: 1px solid var(--edge-soft); border-radius: 20px; background: var(--panel); }
+  .newcat .lbl2, .sheet .lbl2 { font-size: 10.5px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--ink-50); margin: 0 0 14px; }
+  .iconpick { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
+  .iconpick button {
+    aspect-ratio: 1; min-height: 38px; border-radius: 50%; padding: 0;
+    border: 1px solid var(--edge-soft); background: rgba(255,255,255,.04); color: var(--ink-70);
+    display: grid; place-items: center; transition: all .18s ease;
+  }
+  .iconpick button svg { width: 18px; height: 18px; }
+  .iconpick button[aria-pressed="true"] { background: #fff; color: #0a0a0a; border-color: #fff; transform: translateY(-2px); }
+  .setgroup .iconpick { padding: 4px 0 2px; }
+  .acctlist { display: flex; flex-direction: column; }
+  .acctrow {
+    display: flex; align-items: center; gap: 14px; width: 100%; padding: 15px 2px;
+    border: 0; background: none; text-align: left; color: var(--ink); min-height: 56px;
+  }
+  .acctrow + .acctrow { border-top: 1px solid var(--edge-soft); }
+  .acctrow .meta { flex: 1; min-width: 0; }
+  .acctrow .name { display: block; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .acctrow .sub { display: block; font-size: 12px; color: var(--ink-50); font-weight: 600; margin-top: 2px; }
+  .acctrow .tick { font-weight: 800; color: var(--gold); }
+  .merchant-newcat { margin-top: 20px; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
   }
@@ -839,11 +934,6 @@
               </div>
 
               <div class="panel ins-card">
-                <div class="ins-head"><span class="ht">Donut style</span><span class="hs">pick A or B</span></div>
-                <div class="donut-variants" id="donutVariants"></div>
-              </div>
-
-              <div class="panel ins-card">
                 <button class="ins-head" type="button" data-ins-open="largest" aria-label="Open largest expenses">
                   <span class="ht">Largest expenses</span><span class="hs"><span class="see">See all</span></span>
                 </button>
@@ -941,7 +1031,7 @@
               </div>
 
               <div class="setgroup">
-                <div class="secthead"><h3>Budgets</h3><span class="sub">tap − / + to adjust</span></div>
+                <div class="secthead"><h3>Budgets</h3><span class="sub">per category · tap − / +</span></div>
                 <div class="panel" id="setBudgets"></div>
                 <div class="panel" style="margin-top:14px">
                   <div class="setrow" data-search="budget alert warning threshold percent overspend">
@@ -955,11 +1045,12 @@
               </div>
 
               <div class="setgroup">
-                <div class="secthead"><h3>Categories</h3></div>
-                <div class="panel" data-search="categories category add new">
+                <div class="secthead"><h3>Categories</h3><span class="sub">yours only — none pre-made</span></div>
+                <div class="panel" data-search="categories category add new create icon">
                   <div class="catchips" id="setCats"></div>
+                  <div class="iconpick" id="setCatIcons" role="group" aria-label="New category icon"></div>
                   <div class="addrow">
-                    <input id="newCatInput" type="text" placeholder="New category — e.g. Pets" maxlength="20" aria-label="New category name" />
+                    <input id="newCatInput" type="text" placeholder="New category — e.g. Pets" maxlength="24" aria-label="New category name" />
                     <button type="button" id="addCatBtn">Add</button>
                   </div>
                 </div>
@@ -1033,7 +1124,7 @@
                 <div class="startzero" data-search="start fresh zero empty clear delete reset new install">
                   <div class="lbl">Your data</div>
                   <h4>start from zero.</h4>
-                  <p>Everything you add is saved on this device and stays here between launches. Want a clean slate? Clear it all back to 0 — transactions, goals, recurring, accounts, budget limits and merchant rules.</p>
+                  <p>Everything you add is saved on this device and stays here between launches. Want a clean slate? Clear it all back to 0 — transactions, categories, goals, recurring, accounts, budget limits and merchant rules.</p>
                   <button class="zbtn" type="button" id="startFreshBtn">Start fresh — clear to 0</button>
                 </div>
                 <div class="panel" style="margin-top:14px">
@@ -1062,7 +1153,7 @@
                 <div class="panel">
                   <div class="setrow" data-search="version about glassbudget">
                     <span class="smeta"><span class="sname">GlassBudget</span><span class="ssub">Black &amp; white edition</span></span>
-                    <span class="sval">v2.0</span>
+                    <span class="sval">v3.0</span>
                   </div>
                   <div class="setrow" data-search="made for ajmal">
                     <span class="smeta"><span class="sname">Made for</span><span class="ssub">One person, no accounts, no ads</span></span>
@@ -1100,41 +1191,90 @@
 
         <div class="scrim" id="scrim"></div>
 
-        <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Add transaction">
-          <div class="grab" aria-hidden="true"></div>
-          <h3 id="sheetTitle">add expense.</h3>
-          <div class="seg" role="group" aria-label="Transaction type">
-            <button type="button" id="segExpense" aria-pressed="true">Money out</button>
-            <button type="button" id="segIncome" aria-pressed="false">Money in</button>
-          </div>
-          <div class="amountrow">
-            <span class="cur" id="curLabel">AED</span>
-            <input id="amountInput" type="number" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="Amount in AED" />
-          </div>
-          <div class="quick">
-            <button type="button" data-quick="10">+10</button>
-            <button type="button" data-quick="25">+25</button>
-            <button type="button" data-quick="50">+50</button>
-            <button type="button" data-quick="100">+100</button>
-          </div>
-          <div class="field">
-            <input id="titleInput" type="text" placeholder="What was it? e.g. Karak &amp; snacks" aria-label="Transaction name" maxlength="42" />
-          </div>
-          <div class="lbl2">Category</div>
-          <div class="catgrid" id="catGrid"></div>
-          <div class="cathint" id="catHint" hidden></div>
-          <div id="acctPickWrap" hidden>
-            <div class="lbl2">Account</div>
-            <div class="chips acctpick" id="acctPick" role="group" aria-label="Account"></div>
-          </div>
-          <div class="recurrow">
-            <div class="meta">
-              <div class="name">Recurring</div>
-              <div class="sub">Repeat this every month</div>
+        <div class="logger" id="sheet" role="dialog" aria-modal="true" aria-label="Add transaction">
+          <div class="log-top">
+            <button class="log-round" type="button" id="logClose" aria-label="Close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+            <div class="log-seg" role="group" aria-label="Transaction type">
+              <button type="button" id="segExpense" aria-pressed="true">Expense</button>
+              <button type="button" id="segIncome" aria-pressed="false">Income</button>
             </div>
-            <button class="switch" type="button" id="recurSwitch" role="switch" aria-checked="false" aria-label="Recurring"></button>
+            <button class="log-round" type="button" id="recurSwitch" role="switch" aria-checked="false" aria-label="Recurring every month" title="Recurring every month">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2.5 20.5 6 17 9.5"/><path d="M3.5 12V9.5A3.5 3.5 0 0 1 7 6h13.5"/><path d="m7 21.5-3.5-3.5L7 14.5"/><path d="M20.5 12v2.5A3.5 3.5 0 0 1 17 18H3.5"/></svg>
+            </button>
           </div>
-          <button class="cta" type="button" id="saveBtn" disabled>Add expense</button>
+
+          <div class="log-mid">
+            <div class="log-amount">
+              <span class="cur" id="curLabel">AED</span>
+              <span class="amt-num" id="amountDisplay">0</span>
+              <button class="log-back" type="button" id="amountBack" aria-label="Delete last digit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5.5v13a1.5 1.5 0 0 1-1.5 1.5H9.8a2 2 0 0 1-1.4-.6L3 13.2a1.6 1.6 0 0 1 0-2.4l5.4-6.2a2 2 0 0 1 1.4-.6h9.7A1.5 1.5 0 0 1 21 5.5Z"/><path d="m12.5 9.5 5 5m0-5-5 5"/></svg>
+              </button>
+            </div>
+            <label class="log-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg>
+              <input id="titleInput" type="text" placeholder="Note" aria-label="Note — what was it?" maxlength="42" autocomplete="off" />
+            </label>
+            <div class="cathint" id="catHint" hidden></div>
+          </div>
+
+          <div class="log-meta">
+            <div class="log-when" id="logWhen">Today</div>
+            <div class="log-selectors">
+              <button class="log-sel need" type="button" id="catSelectBtn" aria-label="Choose category">
+                <span id="catSelectIcon"></span><span class="sellab" id="catSelectLabel">Category</span>
+              </button>
+              <span class="log-dot" aria-hidden="true">·</span>
+              <button class="log-sel" type="button" id="acctSelectBtn" aria-label="Choose account">
+                <span id="acctSelectIcon"></span><span class="sellab" id="acctSelectLabel">Account</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="keypad" id="keypad" role="group" aria-label="Amount keypad">
+            <button class="key" type="button" data-key="1">1</button>
+            <button class="key" type="button" data-key="2">2</button>
+            <button class="key" type="button" data-key="3">3</button>
+            <button class="key" type="button" data-key="4">4</button>
+            <button class="key" type="button" data-key="5">5</button>
+            <button class="key" type="button" data-key="6">6</button>
+            <button class="key" type="button" data-key="7">7</button>
+            <button class="key" type="button" data-key="8">8</button>
+            <button class="key" type="button" data-key="9">9</button>
+            <button class="key" type="button" data-key=".">.</button>
+            <button class="key" type="button" data-key="0">0</button>
+            <button class="key save" type="button" id="saveBtn" disabled aria-label="Save transaction">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
+            </button>
+          </div>
+
+          <div class="pickpanel" id="catPanel" hidden role="dialog" aria-label="Choose category">
+            <div class="pick-top">
+              <h3>category.</h3>
+              <button class="log-round" type="button" id="catPanelClose" aria-label="Back">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+            </div>
+            <div class="catgrid" id="catGrid"></div>
+            <div class="newcat" id="newCatForm">
+              <div class="lbl2">New category</div>
+              <div class="field"><input id="addCatName" type="text" placeholder="Name — e.g. Petrol" maxlength="24" aria-label="New category name" autocomplete="off" /></div>
+              <div class="iconpick" id="addCatIcons" role="group" aria-label="New category icon"></div>
+              <button class="cta" type="button" id="createCatBtn" style="margin-top:4px">Create category</button>
+            </div>
+          </div>
+
+          <div class="pickpanel" id="acctPanel" hidden role="dialog" aria-label="Choose account">
+            <div class="pick-top">
+              <h3>account.</h3>
+              <button class="log-round" type="button" id="acctPanelClose" aria-label="Back">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+            </div>
+            <div class="acctlist" id="acctPick"></div>
+          </div>
         </div>
 
 
@@ -1153,8 +1293,12 @@
           <p class="merchant-sub" id="merchantSub"></p>
           <div class="lbl2" id="merchantSuggestLbl">Suggested category</div>
           <div id="merchantSuggest"></div>
-          <div class="lbl2">Or pick another</div>
+          <div class="lbl2" id="merchantOrLbl">Or pick another</div>
           <div class="catgrid" id="merchantCats"></div>
+          <div class="addrow merchant-newcat">
+            <input id="merchantNewCat" type="text" placeholder="…or create a category" maxlength="24" aria-label="Create a new category for this merchant" autocomplete="off" />
+            <button type="button" id="merchantCreateBtn">Create &amp; add</button>
+          </div>
           <button class="dismissbtn" type="button" id="merchantDismiss">Not now — don’t add</button>
         </div>
 
@@ -1187,8 +1331,14 @@
     income:    '<path d="M12 4v10.5M7.2 10.4 12 15.2l4.8-4.8M5 20h14"/>',
     bank:      '<path d="M4 9.5 12 4l8 5.5M5.5 10.5V18M10 10.5V18M14 10.5V18M18.5 10.5V18M3.5 20.5h17"/>',
     wallet:    '<rect x="3.5" y="6.5" width="17" height="12" rx="2.5"/><path d="M3.5 10h17M16.5 14.8h.01"/>',
-    cash:      '<rect x="3" y="7" width="18" height="11" rx="2"/><circle cx="12" cy="12.5" r="2.8"/><path d="M6.2 10.2h.01M17.8 14.8h.01"/>'
+    cash:      '<rect x="3" y="7" width="18" height="11" rx="2"/><circle cx="12" cy="12.5" r="2.8"/><path d="M6.2 10.2h.01M17.8 14.8h.01"/>',
+    tag:       '<path d="M12.6 3.5H20a.5.5 0 0 1 .5.5v7.4a2 2 0 0 1-.6 1.4l-8.3 8.3a2 2 0 0 1-2.8 0l-5.3-5.3a2 2 0 0 1 0-2.8l8.3-8.3a2 2 0 0 1 1.4-.6Z"/><circle cx="16.5" cy="7.5" r="1.3"/>',
+    gift:      '<rect x="4" y="10.5" width="16" height="4"/><path d="M6 14.5V20a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-5.5M12 10.5V21M12 10.5c-4 0-5.5-1.6-5.5-3.4C6.5 5.2 8 4 9.4 4.6 11 5.3 12 8 12 10.5Zm0 0c4 0 5.5-1.6 5.5-3.4 0-1.9-1.5-3.1-2.9-2.5C13 5.3 12 8 12 10.5Z"/>',
+    plane:     '<path d="M21 15.5v-2l-8.5-5V3.8a1.8 1.8 0 0 0-3.6 0v4.7L.4 13.5v2l8.5-2.6v5l-2.6 1.9v1.7l4.4-1.3 4.4 1.3v-1.7l-2.6-1.9v-5l8.5 2.6Z" transform="translate(0.6 0) scale(0.95)"/>',
+    home:      '<path d="m3.5 10.5 8.5-7 8.5 7"/><path d="M5.5 9.5V20.5h13V9.5"/><path d="M9.5 20.5v-5.5h5v5.5"/>'
   };
+  var CAT_ICON_CHOICES = ["wallet","food","groceries","coffee","transport","car","shopping","bills",
+    "health","fun","bank","tag","gift","plane","home","income"];
   var ICON_ALIAS = {
     petrol: "transport", parking: "car", "car-maintenance": "car", movies: "fun",
     game: "fun", subscriptions: "bills", "saving-in-ruya": "bank", recharge: "bills",
@@ -1196,21 +1346,29 @@
     "due-money-pay-later": "bills", ct: "wallet"
   };
   function icon(name) {
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || ICONS[ICON_ALIAS[name]] || ICONS.wallet) + "</svg>";
+    var chosen = (typeof CATS !== "undefined" && CATS[name] && CATS[name].icon) || null;
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      (ICONS[chosen] || ICONS[name] || ICONS[ICON_ALIAS[name]] || ICONS.wallet) + "</svg>";
   }
 
-  var CATS = {
-    food:      { label: "Food",      color: "#e86a5e" },
-    groceries: { label: "Groceries", color: "#58b368" },
-    coffee:    { label: "Coffee",    color: "#c9a86a" },
-    transport: { label: "Transport", color: "#4da3ff" },
-    fun:       { label: "Fun",       color: "#8b5cf6" },
-    shopping:  { label: "Shopping",  color: "#ff8fa3" },
-    bills:     { label: "Bills",     color: "#f2b84b" },
-    health:    { label: "Health",    color: "#3ddc97" },
-    car:       { label: "Car",       color: "#56c8dc" },
-    income:    { label: "Income",    color: "#3ddc97" }
+  /* No pre-made categories. A fresh install starts with ZERO; categories
+     only ever come from a Dime import or the user creating their own.
+     LEGACY_DEFAULT_CATS exists solely to migrate old stored data: a default
+     category is kept only if existing transactions actually use it. */
+  var LEGACY_DEFAULT_CATS = {
+    food:      { label: "Food",      color: "#e86a5e", icon: "food" },
+    groceries: { label: "Groceries", color: "#58b368", icon: "groceries" },
+    coffee:    { label: "Coffee",    color: "#c9a86a", icon: "coffee" },
+    transport: { label: "Transport", color: "#4da3ff", icon: "transport" },
+    fun:       { label: "Fun",       color: "#8b5cf6", icon: "fun" },
+    shopping:  { label: "Shopping",  color: "#ff8fa3", icon: "shopping" },
+    bills:     { label: "Bills",     color: "#f2b84b", icon: "bills" },
+    health:    { label: "Health",    color: "#3ddc97", icon: "health" },
+    car:       { label: "Car",       color: "#56c8dc", icon: "car" },
+    income:    { label: "Income",    color: "#3ddc97", icon: "income" }
   };
+  var CATS = {};
+  var ADD_CATS = [];
   var CAT_PALETTE = ["#e86a5e", "#8b5cf6", "#56c8dc", "#f2b84b", "#4da3ff", "#ff8fa3", "#58b368", "#c9a86a"];
   function catColor(key) {
     if (CATS[key] && CATS[key].color) return CATS[key].color;
@@ -1222,14 +1380,35 @@
     var col = catColor(key);
     return '<span class="disc-ic" aria-hidden="true" style="background:' + col + '24;border-color:' + col + '40;color:' + col + '">' + icon(key) + "</span>";
   }
-  var ADD_CATS = ["food","groceries","coffee","transport","fun","shopping","bills","health","car","income"];
-
-  var BUDGETS = [
-    { name: "Food & drink", icon: "food", cats: ["food","groceries","coffee"], limit: 0 },
-    { name: "Getting around", icon: "transport", cats: ["transport","car"], limit: 0 },
-    { name: "Fun", icon: "fun", cats: ["fun"], limit: 0 },
-    { name: "Shopping", icon: "shopping", cats: ["shopping"], limit: 0 }
-  ];
+  function prettifyCat(key) {
+    return String(key || "").split("-").filter(Boolean)
+      .map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ") || "No category";
+  }
+  function catLabel(key) {
+    if (!key) return "No category";
+    return (CATS[key] && CATS[key].label) || prettifyCat(key);
+  }
+  function defaultCatIcon(key) {
+    if (ICONS[key]) return key;
+    if (ICON_ALIAS[key]) return ICON_ALIAS[key];
+    if (LEGACY_DEFAULT_CATS[key]) return LEGACY_DEFAULT_CATS[key].icon;
+    return "wallet";
+  }
+  /* Define a category (from import / migration / creation) if missing. */
+  function defineCat(key, label, iconName) {
+    if (!key) return "";
+    if (!CATS[key]) {
+      var legacy = LEGACY_DEFAULT_CATS[key];
+      CATS[key] = {
+        label: label || (legacy && legacy.label) || prettifyCat(key),
+        color: (legacy && legacy.color) || catColor(key),
+        icon: iconName || defaultCatIcon(key),
+        limit: 0
+      };
+    }
+    if (ADD_CATS.indexOf(key) === -1) ADD_CATS.push(key);
+    return key;
+  }
 
   var ACCOUNTS = [];
 
@@ -1253,7 +1432,7 @@
     reminderTime: "21:00", defaultAccount: "", profileName: "ajmal"
   };
 
-  var state = { tab: "home", filter: "all", query: "", type: "expense", cat: "food", recur: false, hide: false, account: "" };
+  var state = { tab: "home", filter: "all", query: "", type: "expense", cat: "", recur: false, hide: false, account: "" };
   var $ = function (id) { return document.getElementById(id); };
   var fmt = function (n) {
     var dec = SET.decimals && Math.abs(n) % 1 ? 2 : 0;
@@ -1290,7 +1469,7 @@
   }
 
   function txRow(t, deletable) {
-    var c = CATS[t.cat] || CATS.food;
+    var c = { label: t.cat ? catLabel(t.cat) : (t.amount > 0 ? "Income" : "No category") };
     var pos = t.amount > 0;
     return '<div class="tx" data-tx="' + t.id + '" role="button" tabindex="0" aria-label="' + esc(t.name) + ", " + (pos ? "plus " : "minus ") + fmt(t.amount) + '">' +
       '<span class="disc-ic" aria-hidden="true">' + icon(t.cat) + "</span>" +
@@ -1334,27 +1513,32 @@
     }).join("") : '<div class="empty"><span class="serif">no accounts yet.</span><p>Add your bank, wallet or cash in Settings → Accounts.</p></div>';
 
     var totalLimit = 0, totalSpent = 0;
-    $("budgetList").innerHTML = BUDGETS.map(function (b) {
+    var budgetCats = ADD_CATS.filter(function (k) { return (CATS[k].limit || 0) > 0; });
+    $("budgetList").innerHTML = budgetCats.length ? budgetCats.map(function (k) {
       var nowB = new Date();
       var spent = txs.filter(function (x) {
             var d = txDate(x);
-            return x.amount < 0 && b.cats.indexOf(x.cat) > -1 &&
+            return x.amount < 0 && x.cat === k &&
               d.getFullYear() === nowB.getFullYear() && d.getMonth() === nowB.getMonth();
           })
-                     .reduce(function (s, x) { return s - x.amount; }, 0);
-      totalLimit += b.limit; totalSpent += spent;
-      var pct = b.limit > 0 ? Math.min(100, spent / b.limit * 100) : 0;
-      var left = b.limit - spent;
+                     .reduce(function (acc, x) { return acc - x.amount; }, 0);
+      var limit = CATS[k].limit || 0;
+      totalLimit += limit; totalSpent += spent;
+      var pct = limit > 0 ? Math.min(100, spent / limit * 100) : 0;
+      var left = limit - spent;
       var cls = left < 0 ? "over" : pct >= (+SET.alertAt) ? "warn" : "";
       return '<div class="budget"><div class="row">' +
-        '<span class="disc-ic" aria-hidden="true">' + icon(b.icon) + "</span>" +
-        '<span class="meta"><span class="name">' + b.name + "</span>" +
-        '<span class="left' + (b.limit > 0 && left < 0 ? " over" : "") + '" style="display:block">' +
-          (b.limit <= 0 ? "no limit set — add one in Settings"
-            : left >= 0 ? fmt(left) + " left" : fmt(-left) + " over") + "</span></span>" +
-        '<span class="nums"><b>' + fmtShort(spent) + "</b><span>" + (b.limit > 0 ? "of " + fmtShort(b.limit) : "spent") + "</span></span></div>" +
+        catDisc(k) +
+        '<span class="meta"><span class="name">' + esc(catLabel(k)) + "</span>" +
+        '<span class="left' + (left < 0 ? " over" : "") + '" style="display:block">' +
+          (left >= 0 ? fmt(left) + " left" : fmt(-left) + " over") + "</span></span>" +
+        '<span class="nums"><b>' + fmtShort(spent) + "</b><span>of " + fmtShort(limit) + "</span></span></div>" +
         '<div class="meter"><i class="' + cls + '" style="width:' + pct + '%"></i></div></div>';
-    }).join("");
+    }).join("")
+    : '<div class="empty"><span class="serif">no budgets yet.</span><p>' +
+      (ADD_CATS.length
+        ? "Set a monthly limit per category in Settings → Budgets."
+        : "Create a category first, then give it a monthly limit in Settings.") + "</p></div>";
     $("budgetSub").textContent = totalLimit > 0
       ? fmt(totalSpent) + " of " + fmt(totalLimit) + " · from the " + ordinal(+SET.monthStart)
       : "set limits in Settings";
@@ -1368,7 +1552,7 @@
     var list = txs.filter(function (t) {
       if (state.filter === "expense" && t.amount > 0) return false;
       if (state.filter === "income" && t.amount < 0) return false;
-      if (q && (t.name + " " + (CATS[t.cat] || {}).label).toLowerCase().indexOf(q) === -1) return false;
+      if (q && (t.name + " " + catLabel(t.cat)).toLowerCase().indexOf(q) === -1) return false;
       return true;
     });
     if (!list.length) {
@@ -1418,7 +1602,7 @@
 
   /* ---------- insights (dime-style breakdown) ---------- */
   var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  var ins = { period: "year", anchor: dayStart(new Date()), sheet: null, donutVariant: "A" };
+  var ins = { period: "year", anchor: dayStart(new Date()), sheet: null };
   function txDate(t) {
     if (t.date) { var d = new Date(t.date + "T12:00:00"); if (!isNaN(d)) return d; }
     return new Date();
@@ -1499,9 +1683,9 @@
     }).join("") + "</div>";
   }
   function catRowHTML(e, total) {
-    return '<button type="button" class="ins-row" data-ins-cat="' + esc(e.cat) + '" aria-label="Open ' + esc((CATS[e.cat] || {}).label || e.cat) + ' details">' +
+    return '<button type="button" class="ins-row" data-ins-cat="' + esc(e.cat) + '" aria-label="Open ' + esc(catLabel(e.cat)) + ' details">' +
       catDisc(e.cat) +
-      '<span class="meta"><span class="name">' + esc((CATS[e.cat] || {}).label || e.cat) + "</span>" +
+      '<span class="meta"><span class="name">' + esc(catLabel(e.cat)) + "</span>" +
       '<span class="sub">' + pctLabel(e.v, total) + " of spending</span></span>" +
       '<span class="amt">' + mCur(e.v) + "</span></button>";
   }
@@ -1510,7 +1694,7 @@
       (rank != null ? '<span class="rank">' + rank + "</span>" : "") +
       catDisc(t.cat) +
       '<span class="meta"><span class="name">' + esc(t.name) + "</span>" +
-      '<span class="sub">' + fmtDay(txDate(t)) + " · " + esc((CATS[t.cat] || {}).label || t.cat) + "</span></span>" +
+      '<span class="sub">' + fmtDay(txDate(t)) + " · " + esc(catLabel(t.cat)) + "</span></span>" +
       '<span class="amt">−' + mCur(t.amount) + "</span></div>";
   }
   function emptyHTML(title, sub) {
@@ -1561,8 +1745,6 @@
       ? entries.slice(0, 3).map(function (e) { return catRowHTML(e, spent); }).join("")
       : emptyHTML("nothing spent here.", "No expenses in " + r.label.toLowerCase() + " yet.");
 
-    renderDonutVariants(entries, spent);
-
     /* largest expenses */
     var largest = list.filter(function (t) { return t.amount < 0; })
       .sort(function (a, b) { return a.amount - b.amount; });
@@ -1583,7 +1765,7 @@
       '<div class="stat"><div class="v">' + (biggest ? mFmt(biggest.amount) : "—") + '</div><div class="t">Biggest spend' + (biggest ? "<br />" + esc(biggest.name) : "") + "</div></div>";
     var top = entries[0];
     $("insightNote").innerHTML = top
-      ? '<div class="lbl">The read</div><p><b>' + esc((CATS[top.cat] || {}).label || top.cat).toLowerCase() + "</b> leads at <b>" + mFmt(top.v) + "</b> — " +
+      ? '<div class="lbl">The read</div><p><b>' + esc(catLabel(top.cat)).toLowerCase() + "</b> leads at <b>" + mFmt(top.v) + "</b> — " +
         pctLabel(top.v, spent) + " of everything out in " + esc(r.label.toLowerCase()) + ". you're keeping <em>" + saveRate +
         "%</em> of what came in.</p>"
       : '<div class="lbl">The read</div><p>add a few expenses, and the story writes itself.</p>';
@@ -1591,39 +1773,8 @@
     if (ins.sheet) renderInsSheet();
   }
 
-  function donutSVG(entries, total) {
-    var r = 58, c = 2 * Math.PI * r, offset = 0;
-    return '<svg width="138" height="138" viewBox="0 0 138 138" aria-hidden="true">' +
-      '<circle cx="69" cy="69" r="' + r + '" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="15"/>' +
-      entries.map(function (e) {
-        var len = total ? Math.max(0, e.v / total * c - 3) : 0;
-        var seg = '<circle cx="69" cy="69" r="' + r + '" fill="none" stroke="' + catColor(e.cat) + '" stroke-width="15" stroke-linecap="round" ' +
-          'stroke-dasharray="' + len.toFixed(1) + " " + c.toFixed(1) + '" stroke-dashoffset="' + (-offset).toFixed(1) + '"/>';
-        offset += total ? e.v / total * c : 0;
-        return seg;
-      }).join("") + "</svg>";
-  }
   function fitSize(num, base) {
     return num.length <= 7 ? base : num.length <= 9 ? base - 4 : num.length <= 11 ? base - 7 : base - 10;
-  }
-  function renderDonutVariants(entries, spent) {
-    var num = state.hide ? MASK : fmtShort(spent);
-    var a = ins.donutVariant === "A";
-    $("donutVariants").innerHTML =
-      '<button type="button" class="dvariant" data-donut-variant="A" aria-pressed="' + a + '" aria-label="Variant A — amount inside the ring">' +
-        '<span class="vlab"><span class="pick">✓</span>Variant A</span>' +
-        '<span class="ring">' + donutSVG(entries, spent) +
-          '<span class="centre"><span class="cur">' + (state.hide ? "Spent" : SET.currency) + '</span>' +
-          '<b style="font-size:' + fitSize(num, 21) + 'px">' + num + "</b>" +
-          '<span class="cur">spent</span></span></span>' +
-        '<span class="vcap">Bigger ring, amount inside — auto-scales to fit</span></button>' +
-      '<button type="button" class="dvariant" data-donut-variant="B" aria-pressed="' + !a + '" aria-label="Variant B — total below the ring">' +
-        '<span class="vlab"><span class="pick">✓</span>Variant B</span>' +
-        '<span class="ring">' + donutSVG(entries, spent) +
-          '<span class="centre"><span class="cnt">' + entries.length + '</span>' +
-          '<span class="cntlab">' + (entries.length === 1 ? "category" : "categories") + "</span></span></span>" +
-        '<span class="vtotal">' + (state.hide ? MASK : "<small>" + SET.currency + "</small> " + fmtShort(spent)) + "</span>" +
-        '<span class="vsub">total below a clean ring</span></button>';
   }
 
   /* ----- insight sheets ----- */
@@ -1651,14 +1802,9 @@
       '<g transform="rotate(135 ' + cx + " " + cy + ')">' +
       '<circle cx="' + cx + '" cy="' + cy + '" r="' + rad + '" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="' + sw + '" stroke-linecap="round" stroke-dasharray="' + arc.toFixed(1) + " " + circ.toFixed(1) + '"/>' +
       segs + "</g></svg>" +
-      (ins.donutVariant === "B"
-        ? '<div class="arc-centre"><span class="cur">' + entries.length + (entries.length === 1 ? " category" : " categories") + "</span></div></div>" +
-          '<p style="text-align:center;margin:2px 0 10px;font-size:24px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums">' +
-          (state.hide ? MASK : '<small style="font-size:12px;letter-spacing:.12em;color:var(--ink-30);vertical-align:9px">' + SET.currency + "</small> " + fmtShort(total)) +
-          '<span style="display:block;font-size:12px;font-weight:600;color:var(--ink-50);letter-spacing:0;margin-top:3px">total spent</span></p>'
-        : '<div class="arc-centre"><span class="cur">' + (state.hide ? "Spent" : SET.currency + " spent") + "</span>" +
+      '<div class="arc-centre"><span class="cur">' + (state.hide ? "Spent" : SET.currency + " spent") + "</span>" +
           '<b style="font-size:' + size + 'px">' + num + "</b>" +
-          "<span>" + entries.length + (entries.length === 1 ? " category" : " categories") + "</span></div></div>");
+          "<span>" + entries.length + (entries.length === 1 ? " category" : " categories") + "</span></div></div>";
   }
   function renderInsSheet() {
     var r = periodRange(), list = periodTxs(r);
@@ -1686,7 +1832,7 @@
       var year = ins.period === "custom" ? r.from.getFullYear() : ins.anchor.getFullYear();
       var catTxs = list.filter(function (t) { return t.cat === key && t.amount < 0; })
         .sort(function (a, b) { return txDate(b) - txDate(a); });
-      html = sheetTop(((CATS[key] || {}).label || key).toLowerCase(), ins.sheet.from === "categories") +
+      html = sheetTop(catLabel(key).toLowerCase(), ins.sheet.from === "categories") +
         '<div class="cat-hero">' + catDisc(key) +
         '<div class="big">' + (state.hide ? MASK : "<small>" + SET.currency + "</small> " + fmtShort(total)) + "</div>" +
         '<div class="pct">' + pctLabel(total, spent) + " of spending · " + esc(r.label.toLowerCase()) + "</div></div>" +
@@ -1695,7 +1841,7 @@
         '<div class="secthead"><h3>Transactions</h3><span class="sub">' + catTxs.length + "</span></div>" +
         '<div class="ins-rows">' + (catTxs.length
           ? catTxs.map(function (t) { return largestRowHTML(t); }).join("")
-          : emptyHTML("nothing here.", "No " + esc(((CATS[key] || {}).label || key).toLowerCase()) + " expenses in this period.")) + "</div>";
+          : emptyHTML("nothing here.", "No " + esc(catLabel(key).toLowerCase()) + " expenses in this period.")) + "</div>";
     }
     $("insSheetBody").innerHTML = html;
     $("insSheet").scrollTop = 0;
@@ -1758,13 +1904,6 @@
   $("insScrim").addEventListener("click", closeInsSheet);
   document.addEventListener("click", function (e) {
     if (e.target.closest("[data-ins-close]")) { closeInsSheet(); return; }
-    var dv = e.target.closest("[data-donut-variant]");
-    if (dv) {
-      ins.donutVariant = dv.dataset.donutVariant;
-      renderInsights(); feedback(); save();
-      toast("Variant " + ins.donutVariant + " selected");
-      return;
-    }
     var catBtn = e.target.closest("[data-ins-cat]");
     if (catBtn) {
       openInsSheet({ type: "category", cat: catBtn.dataset.insCat, from: ins.sheet && ins.sheet.type === "categories" ? "categories" : null });
@@ -1787,18 +1926,11 @@
   var STORE_KEY = "glassbudget.v1";
   function save() {
     try {
-      var customCats = {};
-      ADD_CATS.forEach(function (k) {
-        if (["food","groceries","coffee","transport","fun","shopping","bills","health","car","income"].indexOf(k) === -1) {
-          customCats[k] = CATS[k];
-        }
-      });
       var payload = JSON.stringify({
-        v: 1, txs: txs, goals: goals, recurring: recurring, accounts: ACCOUNTS,
-        budgetLimits: BUDGETS.map(function (b) { return b.limit; }),
-        customCats: customCats, addCats: ADD_CATS, settings: SET,
+        v: 2, txs: txs, goals: goals, recurring: recurring, accounts: ACCOUNTS,
+        cats: CATS, customCats: CATS, addCats: ADD_CATS, settings: SET,
         merchantRules: merchantRules, lastIntake: lastIntake,
-        nextId: nextId, donutVariant: ins.donutVariant
+        nextId: nextId
       });
       try { localStorage.setItem(STORE_KEY, payload); } catch (e) {}
       /* Native shell may mirror this into its own storage (e.g. a file in the
@@ -1814,16 +1946,68 @@
     if (Array.isArray(d.goals)) goals = d.goals;
     if (Array.isArray(d.recurring)) recurring = d.recurring;
     if (Array.isArray(d.accounts)) ACCOUNTS = d.accounts;
-    if (Array.isArray(d.budgetLimits)) BUDGETS.forEach(function (b, i) { if (typeof d.budgetLimits[i] === "number") b.limit = d.budgetLimits[i]; });
-    if (d.customCats) Object.keys(d.customCats).forEach(function (k) { CATS[k] = d.customCats[k]; });
-    if (Array.isArray(d.addCats) && d.addCats.length) ADD_CATS = d.addCats.filter(function (k) { return CATS[k]; });
     if (d.settings) Object.keys(SET).forEach(function (k) { if (k in d.settings) SET[k] = d.settings[k]; });
     if (d.merchantRules && typeof d.merchantRules === "object") {
       merchantRules = d.merchantRules; rulesLoaded = true;
     }
     if (d.lastIntake && typeof d.lastIntake === "object") lastIntake = d.lastIntake;
     if (typeof d.nextId === "number" && d.nextId > 0) nextId = d.nextId;
-    if (d.donutVariant === "A" || d.donutVariant === "B") ins.donutVariant = d.donutVariant;
+
+    /* Categories: only the user's own. New saves carry every category in
+       `cats`. Legacy saves carried pre-made defaults implicitly (in addCats)
+       plus the user's in customCats — migrate by keeping customCats and any
+       default a transaction / recurring / merchant rule actually uses, and
+       dropping every unused default. No transaction is touched. */
+    CATS = {}; ADD_CATS = [];
+    var stored = (d.cats && typeof d.cats === "object") ? d.cats
+      : (d.customCats && typeof d.customCats === "object") ? d.customCats : {};
+    Object.keys(stored).forEach(function (k) {
+      var c = stored[k];
+      if (!c || typeof c !== "object" || !c.label) return;
+      CATS[k] = {
+        label: String(c.label),
+        color: c.color || catColor(k),
+        icon: c.icon || defaultCatIcon(k),
+        limit: typeof c.limit === "number" ? c.limit : 0
+      };
+    });
+    var used = {};
+    txs.forEach(function (t) { if (t.cat) used[t.cat] = 1; });
+    recurring.forEach(function (r) { if (r.cat) used[r.cat] = 1; });
+    Object.keys(merchantRules).forEach(function (k) {
+      if (merchantRules[k] && merchantRules[k].cat) used[merchantRules[k].cat] = 1;
+    });
+    Object.keys(used).forEach(function (k) {
+      if (!CATS[k]) {
+        var legacy = LEGACY_DEFAULT_CATS[k];
+        CATS[k] = {
+          label: (legacy && legacy.label) || prettifyCat(k),
+          color: (legacy && legacy.color) || catColor(k),
+          icon: defaultCatIcon(k),
+          limit: 0
+        };
+      }
+    });
+    if (Array.isArray(d.addCats)) {
+      d.addCats.forEach(function (k) {
+        if (CATS[k] && ADD_CATS.indexOf(k) === -1) ADD_CATS.push(k);
+      });
+    }
+    Object.keys(CATS).forEach(function (k) {
+      if (ADD_CATS.indexOf(k) === -1) ADD_CATS.push(k);
+    });
+    /* Legacy grouped budget limits -> first surviving category in the group. */
+    if (!d.cats && Array.isArray(d.budgetLimits)) {
+      var legacyGroups = [["food","groceries","coffee"],["transport","car"],["fun"],["shopping"]];
+      legacyGroups.forEach(function (group, i) {
+        var limit = d.budgetLimits[i];
+        if (!(typeof limit === "number" && limit > 0)) return;
+        for (var j = 0; j < group.length; j++) {
+          if (CATS[group[j]] && !CATS[group[j]].limit) { CATS[group[j]].limit = limit; break; }
+        }
+      });
+    }
+    if (state.cat && !CATS[state.cat]) state.cat = "";
   }
   function load() {
     try {
@@ -1840,7 +2024,7 @@
   };
   window.addEventListener("pagehide", save);
 
-  function renderAll() { renderHome(); renderLog(); renderPlan(); renderInsights(); renderSettings(); save(); }
+  function renderAll() { renderHome(); renderLog(); renderPlan(); renderInsights(); renderSettings(); renderCats(); syncSheet(); save(); }
 
   /* tabs */
   var TITLES = { log: "history.", plan: "the plan.", insights: "insights.", settings: "settings." };
@@ -1937,95 +2121,261 @@
     }
   });
 
-  /* add sheet */
+  /* ---------- dime-style logger (full screen, custom keypad) ---------- */
   var catTouched = false;
+  var amountStr = "0";
+  var newCatIcon = "wallet";
+  var setCatIcon = "wallet";
+
+  function amountValue() { return parseFloat(amountStr) || 0; }
+  function setAmount(n) {
+    amountStr = String(Math.round(Math.abs(n) * 100) / 100);
+    syncSheet();
+  }
+  function amountDisplayText() {
+    var parts = amountStr.split(".");
+    var intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return parts.length > 1 ? intPart + "." + parts[1] : intPart;
+  }
+  function pressKey(k) {
+    if (k === ".") {
+      if (amountStr.indexOf(".") > -1) return;
+      amountStr += ".";
+    } else {
+      var dec = amountStr.split(".")[1];
+      if (dec != null && dec.length >= 2) return;
+      if (amountStr.replace(".", "").length >= 12) return;
+      amountStr = amountStr === "0" ? k : amountStr + k;
+    }
+    feedback();
+    syncSheet();
+  }
+  function amountBackspace() {
+    amountStr = amountStr.length > 1 ? amountStr.slice(0, -1) : "0";
+    if (amountStr === "" || amountStr === "-") amountStr = "0";
+    feedback();
+    syncSheet();
+  }
+
+  function catTileHTML(k) {
+    return '<button class="cat" type="button" data-cat="' + esc(k) + '" aria-pressed="' + (state.cat === k) + '" aria-label="Category ' + esc(catLabel(k)) + '">' +
+      catDisc(k) + '<span class="catlab">' + esc(catLabel(k)) + "</span></button>";
+  }
   function renderCats() {
-    $("catGrid").innerHTML = ADD_CATS.map(function (k) {
-      return '<button class="cat" type="button" data-cat="' + k + '" aria-pressed="' + (state.cat === k) + '">' +
-        '<span class="disc-ic">' + icon(k) + "</span>" + esc(CATS[k].label) + "</button>";
-    }).join("");
+    var tiles = ADD_CATS.map(catTileHTML).join("");
+    tiles += '<button class="cat newcat-tile" type="button" id="newCatTile" aria-label="Create a new category">' +
+      '<span class="disc-ic" aria-hidden="true">+</span><span class="catlab">New</span></button>';
+    if (!ADD_CATS.length) {
+      tiles = '<div class="cat-empty" style="grid-column:1/-1">No categories yet — <b>none come pre-made</b>.<br />Create your first one below, or import your Dime export in Settings.</div>' + tiles;
+    }
+    $("catGrid").innerHTML = tiles;
     document.querySelectorAll("[data-cat]").forEach(function (b) {
-      b.addEventListener("click", function () { state.cat = b.dataset.cat; catTouched = true; renderCats(); syncCatHint(); });
+      b.addEventListener("click", function () {
+        state.cat = b.dataset.cat; catTouched = true;
+        renderCats(); syncCatHint(); syncSheet(); feedback();
+        closeCatPanel();
+      });
+    });
+    $("newCatTile").addEventListener("click", function () {
+      $("newCatForm").scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(function () { $("addCatName").focus(); }, 250);
+    });
+    renderIconPicker($("addCatIcons"), newCatIcon, function (ic) { newCatIcon = ic; renderCats(); });
+  }
+  function renderIconPicker(el, selected, onPick) {
+    if (!el) return;
+    el.innerHTML = CAT_ICON_CHOICES.map(function (ic) {
+      return '<button type="button" data-icon-pick="' + ic + '" aria-pressed="' + (ic === selected) +
+        '" aria-label="' + ic + ' icon">' + icon(ic) + "</button>";
+    }).join("");
+    el.querySelectorAll("[data-icon-pick]").forEach(function (b) {
+      b.addEventListener("click", function () { onPick(b.dataset.iconPick); feedback(); });
     });
   }
-  /* Merchant memory first, AI suggestion second — shown before saving,
-     never overriding a category you tapped yourself. */
+  /* Create a user category. Returns its key, or null if it already exists. */
+  function createCategory(label, iconName) {
+    label = String(label || "").trim();
+    if (!label) return null;
+    var base = slugify(label), key = base, n = 2;
+    var existing = Object.keys(CATS).filter(function (k) {
+      return CATS[k].label.toLowerCase() === label.toLowerCase();
+    })[0];
+    if (existing) return existing;
+    while (CATS[key]) key = base + "-" + (n++);
+    defineCat(key, label, iconName || defaultCatIcon(key));
+    return key;
+  }
+
+  /* Merchant memory first, suggestion second — shown before saving,
+     never overriding a category you tapped yourself. If the matching
+     category doesn't exist yet, suggest creating it instead. */
   function syncCatHint() {
     var hint = $("catHint"), name = $("titleInput").value.trim();
     if (state.type !== "expense" || !name) { hint.hidden = true; return; }
     var rule = findRule(name);
     if (rule) {
-      if (!catTouched && state.cat !== rule.cat) { state.cat = rule.cat; renderCats(); }
-      hint.innerHTML = "<b>" + esc(rule.name) + "</b> always goes to <b>" + esc(CATS[rule.cat].label) + "</b> — remembered.";
+      if (!catTouched && state.cat !== rule.cat) { state.cat = rule.cat; renderCats(); syncSheet(); }
+      hint.innerHTML = "<b>" + esc(rule.name) + "</b> always goes to <b>" + esc(catLabel(rule.cat)) + "</b> — remembered.";
       hint.hidden = false;
       return;
     }
     var guess = SET.autoCat ? suggestCat(name) : null;
     if (guess) {
-      if (!catTouched && state.cat !== guess) { state.cat = guess; renderCats(); }
-      hint.innerHTML = "Suggested: <b>" + esc(CATS[guess].label) + "</b> — tap another category to change it. Saving remembers this merchant.";
+      if (!catTouched && state.cat !== guess) { state.cat = guess; renderCats(); syncSheet(); }
+      hint.innerHTML = "Suggested: <b>" + esc(catLabel(guess)) + "</b> — tap Category to change it. Saving remembers this merchant.";
+      hint.hidden = false;
+      return;
+    }
+    var fresh = SET.autoCat ? suggestNewCat(name) : null;
+    if (fresh && !catTouched) {
+      hint.innerHTML = 'Looks like <b>' + esc(fresh.label) + '</b> — <button type="button" class="hintbtn" id="hintCreateCat">create that category</button>';
+      hint.hidden = false;
+      $("hintCreateCat").addEventListener("click", function () {
+        state.cat = createCategory(fresh.label, fresh.icon);
+        catTouched = true;
+        renderCats(); renderSettings(); syncSheet(); save(); feedback();
+        hint.innerHTML = "<b>" + esc(fresh.label) + "</b> created and selected.";
+        toast("Category created: " + fresh.label);
+      });
+      return;
+    }
+    if (!ADD_CATS.length) {
+      hint.innerHTML = "No categories yet — tap <b>Category</b> below to create your first one.";
       hint.hidden = false;
       return;
     }
     hint.hidden = true;
   }
+
+  function logWhenText() {
+    var now = new Date();
+    var hh = now.getHours(), mm = ("0" + now.getMinutes()).slice(-2);
+    var ampm = hh >= 12 ? "PM" : "AM"; hh = hh % 12 || 12;
+    return "Today, " + hh + ":" + mm + " " + ampm;
+  }
   function syncSheet() {
     var income = state.type === "income";
     $("segExpense").setAttribute("aria-pressed", income ? "false" : "true");
     $("segIncome").setAttribute("aria-pressed", income ? "true" : "false");
-    $("sheetTitle").textContent = income ? "add income." : "add expense.";
+    $("curLabel").textContent = SET.currency;
+    var disp = amountDisplayText();
+    var numEl = $("amountDisplay");
+    numEl.textContent = disp;
+    numEl.style.fontSize = disp.length <= 7 ? "" : disp.length <= 10 ? "52px" : "40px";
+    $("logWhen").textContent = logWhenText();
+    var hasCat = !!(state.cat && CATS[state.cat]);
+    $("catSelectLabel").textContent = hasCat ? catLabel(state.cat) : "Category";
+    $("catSelectIcon").innerHTML = hasCat ? icon(state.cat) : icon("tag");
+    $("catSelectBtn").className = "log-sel" + (hasCat ? " set" : " need");
+    $("acctSelectLabel").textContent = state.account || "Account";
+    $("acctSelectIcon").innerHTML = icon("wallet");
+    $("acctSelectBtn").className = "log-sel" + (state.account ? " set" : "");
     var save = $("saveBtn");
-    save.textContent = income ? "Add income" : "Add expense";
-    save.classList.toggle("income", income);
-    var amt = parseFloat($("amountInput").value);
-    save.disabled = !(amt > 0);
+    save.disabled = !(amountValue() > 0 && hasCat);
+    save.setAttribute("aria-label", hasCat
+      ? "Save " + (income ? "income" : "expense") + " of " + fmt(amountValue()) + " to " + catLabel(state.cat)
+      : "Pick a category first, then save");
     $("recurSwitch").setAttribute("aria-checked", state.recur ? "true" : "false");
   }
   function renderAcctPick() {
-    var wrap = $("acctPickWrap");
-    wrap.hidden = !ACCOUNTS.length;
-    if (!ACCOUNTS.length) { state.account = ""; return; }
+    if (!ACCOUNTS.length) {
+      state.account = "";
+      $("acctPick").innerHTML = '<div class="cat-empty">No accounts yet.<br />Add your bank, wallet or cash in <b>Settings → Accounts</b> — or just save without one.</div>';
+      syncSheet();
+      return;
+    }
     if (!ACCOUNTS.some(function (a) { return a.name === state.account; })) {
       state.account = ACCOUNTS.some(function (a) { return a.name === SET.defaultAccount; })
         ? SET.defaultAccount : ACCOUNTS[0].name;
     }
     $("acctPick").innerHTML = ACCOUNTS.map(function (a) {
-      return '<button class="chip" type="button" data-acct-pick="' + esc(a.name) + '" aria-pressed="' +
-        (state.account === a.name) + '">' + esc(a.name) + "</button>";
+      return '<button class="acctrow" type="button" data-acct-pick="' + esc(a.name) + '" aria-pressed="' +
+        (state.account === a.name) + '"><span class="disc-ic" aria-hidden="true">' + icon(a.icon) + "</span>" +
+        '<span class="meta"><span class="name">' + esc(a.name) + '</span>' +
+        '<span class="sub">' + esc(a.sub) + "</span></span>" +
+        (state.account === a.name ? '<span class="tick" aria-hidden="true">✓</span>' : "") + "</button>";
     }).join("");
     document.querySelectorAll("[data-acct-pick]").forEach(function (b) {
-      b.addEventListener("click", function () { state.account = b.dataset.acctPick; renderAcctPick(); });
+      b.addEventListener("click", function () {
+        state.account = b.dataset.acctPick;
+        renderAcctPick(); syncSheet(); feedback();
+        closeAcctPanel();
+      });
     });
+    syncSheet();
   }
+  function openCatPanel() { renderCats(); $("catPanel").hidden = false; $("catPanel").scrollTop = 0; }
+  function closeCatPanel() { $("catPanel").hidden = true; }
+  function openAcctPanel() { renderAcctPick(); $("acctPanel").hidden = false; $("acctPanel").scrollTop = 0; }
+  function closeAcctPanel() { $("acctPanel").hidden = true; }
   function openSheet() {
     catTouched = false;
+    if (state.cat && !CATS[state.cat]) state.cat = "";
+    closeCatPanel(); closeAcctPanel();
     renderCats(); renderAcctPick(); syncSheet(); syncCatHint();
     $("scrim").classList.add("show");
     $("sheet").classList.add("show");
   }
   function closeSheet() {
+    closeCatPanel(); closeAcctPanel();
     $("scrim").classList.remove("show");
     $("sheet").classList.remove("show");
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   }
   $("addBtn").addEventListener("click", openSheet);
   $("scrim").addEventListener("click", closeSheet);
-  $("segExpense").addEventListener("click", function () { state.type = "expense"; if (state.cat === "income") state.cat = "food"; catTouched = false; renderCats(); syncSheet(); syncCatHint(); });
-  $("segIncome").addEventListener("click", function () { state.type = "income"; state.cat = "income"; renderCats(); syncSheet(); syncCatHint(); });
-  $("amountInput").addEventListener("input", syncSheet);
+  $("logClose").addEventListener("click", function () { closeSheet(); feedback(); });
+  $("catSelectBtn").addEventListener("click", function () { openCatPanel(); feedback(); });
+  $("acctSelectBtn").addEventListener("click", function () { openAcctPanel(); feedback(); });
+  $("catPanelClose").addEventListener("click", function () { closeCatPanel(); feedback(); });
+  $("acctPanelClose").addEventListener("click", function () { closeAcctPanel(); feedback(); });
+  $("segExpense").addEventListener("click", function () { state.type = "expense"; catTouched = false; syncSheet(); syncCatHint(); feedback(); });
+  $("segIncome").addEventListener("click", function () { state.type = "income"; syncSheet(); syncCatHint(); feedback(); });
   $("titleInput").addEventListener("input", syncCatHint);
-  document.querySelectorAll("[data-quick]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var cur = parseFloat($("amountInput").value) || 0;
-      $("amountInput").value = cur + (+b.dataset.quick);
-      syncSheet();
-    });
+  $("titleInput").addEventListener("keydown", function (e) { if (e.key === "Enter") e.target.blur(); });
+  document.querySelectorAll("[data-key]").forEach(function (b) {
+    b.addEventListener("click", function () { pressKey(b.dataset.key); });
   });
-  $("recurSwitch").addEventListener("click", function () { state.recur = !state.recur; syncSheet(); });
+  $("amountBack").addEventListener("click", amountBackspace);
+  $("createCatBtn").addEventListener("click", function () {
+    var label = $("addCatName").value.trim();
+    if (!label) { toast("Name the category first"); $("addCatName").focus(); return; }
+    var existed = Object.keys(CATS).some(function (k) { return CATS[k].label.toLowerCase() === label.toLowerCase(); });
+    state.cat = createCategory(label, newCatIcon);
+    catTouched = true;
+    $("addCatName").value = "";
+    renderCats(); renderSettings(); syncCatHint(); syncSheet(); save(); feedback();
+    closeCatPanel();
+    toast(existed ? label + " selected" : "Category created: " + label);
+  });
+  $("addCatName").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); $("createCatBtn").click(); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!$("sheet").classList.contains("show")) return;
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.key >= "0" && e.key <= "9") pressKey(e.key);
+    else if (e.key === ".") pressKey(".");
+    else if (e.key === "Backspace") { e.preventDefault(); amountBackspace(); }
+    else if (e.key === "Enter" && !$("saveBtn").disabled) $("saveBtn").click();
+    else if (e.key === "Escape") {
+      if (!$("catPanel").hidden) closeCatPanel();
+      else if (!$("acctPanel").hidden) closeAcctPanel();
+      else closeSheet();
+    }
+  });
+  $("recurSwitch").addEventListener("click", function () {
+    state.recur = !state.recur;
+    syncSheet(); feedback();
+    toast(state.recur ? "Recurring every month" : "One-time only");
+  });
   $("saveBtn").addEventListener("click", function () {
-    var amt = parseFloat($("amountInput").value);
+    var amt = amountValue();
     if (!(amt > 0)) return;
+    if (!state.cat || !CATS[state.cat]) { openCatPanel(); toast("Pick or create a category first"); return; }
     var typedName = $("titleInput").value.trim();
-    var name = typedName || CATS[state.cat].label;
+    var name = typedName || catLabel(state.cat);
     /* categorise once: this merchant now auto-applies to this category */
     if (state.type === "expense" && typedName) saveRule(typedName, state.cat);
     var now = new Date();
@@ -2041,7 +2391,7 @@
     if (state.recur) {
       recurring.unshift({ name: name, cat: state.cat, amount: amt, when: ordinal(now.getDate()), on: true });
     }
-    $("amountInput").value = ""; $("titleInput").value = ""; state.recur = false; catTouched = false;
+    amountStr = "0"; $("titleInput").value = ""; state.recur = false; catTouched = false;
     renderAll(); closeSheet(); go("home"); feedback();
     toast((state.type === "income" ? "+" : "−") + fmt(amt) + " · " + name);
   });
@@ -2116,18 +2466,22 @@
     $("profileSub").textContent = "GlassBudget · " + SET.currency;
     $("curLabel").textContent = SET.currency;
     $("dataCounts").textContent = txs.length + " transactions · " + recurring.length + " recurring · " + goals.length + " goals";
-    $("setBudgets").innerHTML = BUDGETS.map(function (b, i) {
-      return '<div class="setrow" data-search="budget limit ' + esc(b.name.toLowerCase()) + '">' +
-        '<span class="disc-ic" aria-hidden="true">' + icon(b.icon) + "</span>" +
-        '<span class="smeta"><span class="sname">' + esc(b.name) + '</span>' +
+    $("setBudgets").innerHTML = ADD_CATS.length ? ADD_CATS.map(function (k) {
+      return '<div class="setrow" data-search="budget limit ' + esc(catLabel(k).toLowerCase()) + '">' +
+        catDisc(k) +
+        '<span class="smeta"><span class="sname">' + esc(catLabel(k)) + '</span>' +
         '<span class="ssub">Monthly limit</span></span>' +
-        '<span class="stepper"><button type="button" data-budget-step="-100" data-i="' + i + '" aria-label="Decrease ' + esc(b.name) + ' budget">−</button>' +
-        '<span class="stepval">' + fmt(b.limit) + "</span>" +
-        '<button type="button" data-budget-step="100" data-i="' + i + '" aria-label="Increase ' + esc(b.name) + ' budget">+</button></span></div>';
-    }).join("");
-    $("setCats").innerHTML = ADD_CATS.map(function (k) {
-      return '<span class="catchip">' + icon(k) + esc(CATS[k].label) + "</span>";
-    }).join("");
+        '<span class="stepper"><button type="button" data-budget-step="-100" data-cat="' + esc(k) + '" aria-label="Decrease ' + esc(catLabel(k)) + ' budget">−</button>' +
+        '<span class="stepval">' + fmt(CATS[k].limit || 0) + "</span>" +
+        '<button type="button" data-budget-step="100" data-cat="' + esc(k) + '" aria-label="Increase ' + esc(catLabel(k)) + ' budget">+</button></span></div>';
+    }).join("")
+    : '<div class="setrow" data-search="budget limit none"><span class="smeta"><span class="sname">No categories yet</span>' +
+      '<span class="ssub">Create a category below — or import from Dime — then set its monthly limit here.</span></span></div>';
+    $("setCats").innerHTML = ADD_CATS.length ? ADD_CATS.map(function (k) {
+      return '<span class="catchip">' + icon(k) + esc(catLabel(k)) + "</span>";
+    }).join("")
+    : '<span class="ssub" style="padding:4px 0 2px">No categories yet — create your first one, or import your Dime export under Data.</span>';
+    renderIconPicker($("setCatIcons"), setCatIcon, function (ic) { setCatIcon = ic; renderSettings(); });
     $("setAccounts").innerHTML = ACCOUNTS.length ? ACCOUNTS.map(function (a, i) {
       return '<div class="setrow" data-search="account ' + esc(a.name.toLowerCase()) + '">' +
         '<span class="disc-ic" aria-hidden="true">' + icon(a.icon) + "</span>" +
@@ -2186,11 +2540,11 @@
     var ai = e.target.closest("[data-appicon]");
     if (ai) { SET.appIcon = ai.dataset.appicon; syncSettings(); feedback(); save(); toast("App icon: " + SET.appIcon); return; }
     var step = e.target.closest("[data-budget-step]");
-    if (step) {
-      var b = BUDGETS[+step.dataset.i];
-      b.limit = Math.max(0, b.limit + (+step.dataset.budgetStep));
+    if (step && CATS[step.dataset.cat]) {
+      var bc = CATS[step.dataset.cat];
+      bc.limit = Math.max(0, (bc.limit || 0) + (+step.dataset.budgetStep));
       renderHome(); renderSettings(); feedback(); save();
-      toast(b.name + " budget: " + fmt(b.limit));
+      toast(catLabel(step.dataset.cat) + " budget: " + fmt(bc.limit));
       return;
     }
   });
@@ -2218,13 +2572,14 @@
   $("addCatBtn").addEventListener("click", function () {
     var label = $("newCatInput").value.trim();
     if (!label) { toast("Type a category name first"); return; }
-    var key = label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "custom";
-    if (CATS[key]) { toast(label + " already exists"); return; }
-    CATS[key] = { label: label, color: catColor(key) };
-    ADD_CATS.push(key);
+    var existed = Object.keys(CATS).some(function (k) { return CATS[k].label.toLowerCase() === label.toLowerCase(); });
+    createCategory(label, setCatIcon);
     $("newCatInput").value = "";
-    renderSettings(); renderCats(); feedback(); save();
-    toast("Category added: " + label);
+    renderSettings(); renderCats(); renderHome(); feedback(); save();
+    toast(existed ? label + " already exists" : "Category added: " + label);
+  });
+  $("newCatInput").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); $("addCatBtn").click(); }
   });
 
   $("addAcctBtn").addEventListener("click", function () {
@@ -2304,12 +2659,12 @@
     return label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "miscellaneous";
   }
   function ensureCategory(label) {
-    var key = slugify(label);
-    if (!CATS[key]) {
-      CATS[key] = { label: label, color: catColor(key) };
-      if (ADD_CATS.indexOf(key) === -1) ADD_CATS.push(key);
-    }
-    return key;
+    /* Only categories named in the Dime file are created — nothing invented. */
+    var existing = Object.keys(CATS).filter(function (k) {
+      return CATS[k].label.toLowerCase() === String(label).trim().toLowerCase();
+    })[0];
+    if (existing) return existing;
+    return defineCat(slugify(label), String(label).trim());
   }
   function ensureAccount(rawName) {
     var name = (rawName || "").trim();
@@ -2363,10 +2718,9 @@
       var signed = type === "income" ? Math.abs(amt) : -Math.abs(amt);
 
       var catLabel = cellAt(r, col.category);
-      var cat = catLabel ? ensureCategory(catLabel)
-        : (type === "income" ? "income" : ensureCategory("Miscellaneous"));
+      var cat = catLabel ? ensureCategory(catLabel) : "";
       var note = cellAt(r, col.note);
-      var name = note || catLabel || (type === "income" ? "Income" : "Miscellaneous");
+      var name = note || catLabel || (type === "income" ? "Income" : "Expense");
 
       var key = date + "|" + time + "|" + signed.toFixed(2) + "|" + cat;
       if (present[key] > 0) { present[key]--; duplicates++; return; }
@@ -2413,7 +2767,7 @@
   $("exportCsvBtn").addEventListener("click", function () {
     var rows = [["Day", "Name", "Category", "Amount", "Currency"]];
     txs.forEach(function (t) {
-      rows.push([t.date || t.day, t.name, (CATS[t.cat] || {}).label || t.cat, t.amount, SET.currency]);
+      rows.push([t.date || t.day, t.name, t.cat ? catLabel(t.cat) : "", t.amount, SET.currency]);
     });
     var csv = rows.map(function (r) {
       return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(",");
@@ -2424,7 +2778,8 @@
   $("exportJsonBtn").addEventListener("click", function () {
     download("glassbudget-backup.json", JSON.stringify({
       exportedAt: new Date().toISOString(), currency: SET.currency,
-      transactions: txs, goals: goals, recurring: recurring, budgets: BUDGETS,
+      transactions: txs, goals: goals, recurring: recurring,
+      categories: ADD_CATS.map(function (k) { return { key: k, label: catLabel(k), icon: CATS[k].icon, limit: CATS[k].limit || 0 }; }),
       merchantRules: merchantRules
     }, null, 2), "application/json");
     feedback(); toast("Backup downloaded");
@@ -2450,8 +2805,8 @@
     btn.textContent = "Start fresh — clear to 0";
     btn.classList.remove("armed");
     txs = []; goals = []; recurring = []; ACCOUNTS = []; OPENING = 0;
-    merchantRules = {}; lastIntake = null;
-    BUDGETS.forEach(function (b) { b.limit = 0; });
+    CATS = {}; ADD_CATS = []; state.cat = "";
+    merchantRules = {}; lastIntake = null; rulesLoaded = false;
     SET.defaultAccount = ""; state.account = "";
     state.hide = false; syncEye();
     renderAll(); go("home"); feedback();
@@ -2489,40 +2844,58 @@
   }
   function saveRule(name, cat) {
     var key = normMerchant(name);
-    if (!key || !CATS[cat] || cat === "income") return;
+    if (!key || !CATS[cat]) return;
     merchantRules[key] = { name: String(name).trim(), cat: cat };
   }
   function pickCat(keys) {
     for (var i = 0; i < keys.length; i++) if (CATS[keys[i]]) return keys[i];
     return null;
   }
-  /* AI suggestion: keyword heuristics over the merchant name.
-     Prefers your own categories (Petrol, Parking…) when they exist. */
-  function suggestCat(name) {
+  /* Suggestion: keyword heuristics over the merchant name. Matches one of
+     YOUR categories when it exists; otherwise suggests creating that
+     category (suggestNewCat) rather than assuming a pre-made one. */
+  var CAT_HEURISTICS = [
+    { words: ["petrol","fuel","enoc","adnoc","eppco","emarat","gas station"], keys: ["petrol","transport","car"], label: "Petrol", icon: "transport" },
+    { words: ["parking","mpark","park "], keys: ["parking","car","transport"], label: "Parking", icon: "car" },
+    { words: ["car wash","tyre","tire","garage","auto service","workshop"], keys: ["car-maintenance","car","transport"], label: "Car Maintenance", icon: "car" },
+    { words: ["pharmacy","clinic","hospital","doctor","medical","dental"], keys: ["health"], label: "Health", icon: "health" },
+    { words: ["gym","fitness"], keys: ["fitness","gym","health"], label: "Fitness", icon: "health" },
+    { words: ["supermarket","grocer","hypermarket","lulu","carrefour","viva","spinneys","choithrams","union coop","west zone","nesto","safari mall"], keys: ["groceries"], label: "Groceries", icon: "groceries" },
+    { words: ["coffee","starbucks","costa","chai","tea house"], keys: ["coffee","food"], label: "Coffee", icon: "coffee" },
+    { words: ["karak","cafe","restaurant","biryani","shawarma","burger","pizza","bakery","kitchen","grill","dining","eats","talabat","deliveroo","zomato","kfc","mcdonald","hardee","subway","dinner","lunch","breakfast","food"], keys: ["food"], label: "Food", icon: "food" },
+    { words: ["salik","taxi","metro","bus","uber","careem","transport","nol"], keys: ["transport","car"], label: "Transport", icon: "transport" },
+    { words: ["netflix","spotify","icloud","subscription"], keys: ["subscriptions","bills"], label: "Subscriptions", icon: "bills" },
+    { words: ["cinema","movie","vox","reel"], keys: ["movies","fun"], label: "Movies", icon: "fun" },
+    { words: ["game","steam","playstation","xbox"], keys: ["game","fun"], label: "Game", icon: "fun" },
+    { words: ["recharge","etisalat","du "], keys: ["recharge","bills"], label: "Recharge", icon: "bills" },
+    { words: ["dewa","internet","rent","bill","sewa","addc"], keys: ["bills"], label: "Bills", icon: "bills" },
+    { words: ["perfume","fragrance","oud"], keys: ["perfume","shopping"], label: "Perfume", icon: "shopping" },
+    { words: ["salon","barber","haircut"], keys: ["salon","shopping","miscellaneous"], label: "Salon", icon: "shopping" },
+    { words: ["amazon","noon","mall","clothes","shoes","sneaker","shopping","ikea","zara","h and m"], keys: ["shopping"], label: "Shopping", icon: "shopping" }
+  ];
+  function heuristicFor(name) {
     var n = " " + normMerchant(name) + " ";
-    var has = function () {
-      for (var i = 0; i < arguments.length; i++) if (n.indexOf(arguments[i]) > -1) return true;
-      return false;
-    };
-    if (has("petrol", "fuel", "enoc", "adnoc", "eppco", "emarat", "gas station")) return pickCat(["petrol", "transport", "car"]);
-    if (has("parking", "mpark", "park ")) return pickCat(["parking", "car", "transport"]);
-    if (has("pharmacy", "clinic", "hospital", "doctor", "medical", "dental")) return pickCat(["health"]);
-    if (has("supermarket", "grocer", "hypermarket", "lulu", "carrefour", "viva", "spinneys", "choithrams", "union coop", "west zone", "nesto", "safari mall")) return pickCat(["groceries"]);
-    if (has("karak", "cafe", "restaurant", "biryani", "shawarma", "burger", "pizza", "bakery", "kitchen", "grill", "dining", "eats", "talabat", "deliveroo", "zomato", "kfc", "mcdonald", "hardee", "subway", "dinner", "lunch", "breakfast", "food")) return pickCat(["food"]);
-    if (has("coffee", "starbucks", "costa", "chai", "tea house")) return pickCat(["coffee", "food"]);
-    if (has("salik", "taxi", "metro", "bus", "uber", "careem", "transport", "nol")) return pickCat(["transport", "car"]);
-    if (has("car wash", "tyre", "tire", "garage", "auto service", "workshop")) return pickCat(["car-maintenance", "car", "transport"]);
-    if (has("netflix", "spotify", "cinema", "movie", "vox", "reel", "game", "steam", "playstation")) return pickCat(["subscriptions", "movies", "fun"]);
-    if (has("dewa", "etisalat", "internet", "rent", "bill", "icloud", "recharge", "sewa", "addc")) return pickCat(["bills", "recharge"]);
-    if (has("gym", "fitness")) return pickCat(["health"]);
-    if (has("amazon", "noon", "mall", "perfume", "clothes", "shoes", "sneaker", "shopping", "ikea", "zara", "h and m")) return pickCat(["perfume", "shopping"]);
-    if (has("salon", "barber", "haircut")) return pickCat(["shopping", "miscellaneous"]);
+    for (var i = 0; i < CAT_HEURISTICS.length; i++) {
+      var h = CAT_HEURISTICS[i];
+      for (var j = 0; j < h.words.length; j++) {
+        if (n.indexOf(h.words[j]) > -1) return h;
+      }
+    }
     return null;
+  }
+  function suggestCat(name) {
+    var h = heuristicFor(name);
+    return h ? pickCat(h.keys) : null;
+  }
+  function suggestNewCat(name) {
+    var h = heuristicFor(name);
+    if (!h || pickCat(h.keys)) return null;
+    return h;
   }
   function mostUsedCat() {
     var counts = {}, best = null, bestN = 0;
     txs.forEach(function (t) {
-      if (t.amount < 0 && CATS[t.cat] && t.cat !== "income") {
+      if (t.amount < 0 && CATS[t.cat]) {
         counts[t.cat] = (counts[t.cat] || 0) + 1;
         if (counts[t.cat] > bestN) { bestN = counts[t.cat]; best = t.cat; }
       }
@@ -2534,7 +2907,7 @@
   function seedRulesFromHistory() {
     var byName = {};
     txs.forEach(function (t) {
-      if (t.amount >= 0 || !t.name || !CATS[t.cat] || t.cat === "income") return;
+      if (t.amount >= 0 || !t.name || !CATS[t.cat]) return;
       var key = normMerchant(t.name);
       if (!key) return;
       byName[key] = byName[key] || { name: t.name, cats: {} };
@@ -2578,37 +2951,69 @@
     lastIntake = { sig: p.sig, at: Date.now() };
     closeMerchantSheet();
     renderAll(); go("home"); feedback();
-    toast("Added " + fmt(p.amt) + " · " + p.name + " · " + CATS[cat].label + " — remembered");
+    toast("Added " + fmt(p.amt) + " · " + p.name + " · " + catLabel(cat) + " — remembered");
   }
   function openMerchantSheet(name, amt, note, sig) {
     pendingMerchant = { name: name, amt: amt, note: note, sig: sig };
-    var suggested = suggestCat(name) || mostUsedCat() || pickCat(["miscellaneous", "food"]);
+    var suggested = suggestCat(name) || mostUsedCat();
     var isGuess = !!suggestCat(name);
+    var fresh = suggestNewCat(name);
     $("merchantAmt").innerHTML = "<small>" + SET.currency + "</small>" + fmtShort(amt);
     $("merchantName").textContent = name;
     $("merchantSub").textContent = (note && note !== name ? note + " · " : "") +
       "First time from this merchant. Pick a category once — every future purchase here adds itself to it.";
-    $("merchantSuggestLbl").textContent = isGuess ? "Suggested category" : "Your most-used category";
-    $("merchantSuggest").innerHTML =
-      '<button class="suggest-btn" type="button" data-merchant-cat="' + suggested + '" aria-label="Add to ' + esc(CATS[suggested].label) + ' and remember this merchant">' +
-      '<span class="disc-ic" aria-hidden="true">' + icon(suggested) + "</span>" +
-      '<span class="meta"><span class="name">' + esc(CATS[suggested].label) + "</span>" +
-      '<span class="sub">' + (isGuess ? "Looks like " + esc(CATS[suggested].label.toLowerCase()) + " — " : "") +
-      "tap to add &amp; remember " + esc(name) + "</span></span>" +
-      '<span class="tick" aria-hidden="true">✓</span></button>';
-    $("merchantCats").innerHTML = ADD_CATS
-      .filter(function (k) { return k !== "income" && k !== suggested; })
-      .map(function (k) {
-        return '<button class="cat" type="button" data-merchant-cat="' + k + '" aria-pressed="false" aria-label="Add to ' + esc(CATS[k].label) + ' and remember this merchant">' +
-          '<span class="disc-ic">' + icon(k) + "</span>" + esc(CATS[k].label) + "</button>";
-      }).join("");
+    $("merchantNewCat").value = "";
+    if (suggested && CATS[suggested]) {
+      $("merchantSuggestLbl").textContent = isGuess ? "Suggested category" : "Your most-used category";
+      $("merchantSuggest").innerHTML =
+        '<button class="suggest-btn" type="button" data-merchant-cat="' + esc(suggested) + '" aria-label="Add to ' + esc(catLabel(suggested)) + ' and remember this merchant">' +
+        '<span class="disc-ic" aria-hidden="true">' + icon(suggested) + "</span>" +
+        '<span class="meta"><span class="name">' + esc(catLabel(suggested)) + "</span>" +
+        '<span class="sub">' + (isGuess ? "Looks like " + esc(catLabel(suggested).toLowerCase()) + " — " : "") +
+        "tap to add &amp; remember " + esc(name) + "</span></span>" +
+        '<span class="tick" aria-hidden="true">✓</span></button>';
+    } else {
+      /* No matching category exists yet — suggest creating one. */
+      var createLabel = fresh ? fresh.label : name;
+      var createIcon = fresh ? fresh.icon : "tag";
+      $("merchantSuggestLbl").textContent = ADD_CATS.length ? "Create a category" : "No categories yet — create your first";
+      $("merchantSuggest").innerHTML =
+        '<button class="suggest-btn" type="button" data-merchant-create="' + esc(createLabel) + '" data-merchant-icon="' + createIcon +
+        '" aria-label="Create category ' + esc(createLabel) + ', add and remember this merchant">' +
+        '<span class="disc-ic" aria-hidden="true">' + icon(createIcon) + "</span>" +
+        '<span class="meta"><span class="name">Create “' + esc(createLabel) + '”</span>' +
+        '<span class="sub">' + (fresh ? "Looks like " + esc(createLabel.toLowerCase()) + " — " : "") +
+        "tap to create it, add &amp; remember " + esc(name) + "</span></span>" +
+        '<span class="tick" aria-hidden="true">+</span></button>';
+      suggested = null;
+    }
+    var others = ADD_CATS.filter(function (k) { return k !== suggested; });
+    $("merchantOrLbl").hidden = !others.length;
+    $("merchantCats").innerHTML = others.map(function (k) {
+      return '<button class="cat" type="button" data-merchant-cat="' + esc(k) + '" aria-pressed="false" aria-label="Add to ' + esc(catLabel(k)) + ' and remember this merchant">' +
+        catDisc(k) + '<span class="catlab">' + esc(catLabel(k)) + "</span></button>";
+    }).join("");
     $("merchantScrim").classList.add("show");
     $("merchantSheet").classList.add("show");
     $("merchantSheet").scrollTop = 0;
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-merchant-cat]");
-    if (b) confirmMerchant(b.dataset.merchantCat);
+    if (b) { confirmMerchant(b.dataset.merchantCat); return; }
+    var c = e.target.closest("[data-merchant-create]");
+    if (c && pendingMerchant) {
+      var key = createCategory(c.dataset.merchantCreate, c.dataset.merchantIcon);
+      if (key) confirmMerchant(key);
+    }
+  });
+  $("merchantCreateBtn").addEventListener("click", function () {
+    var label = $("merchantNewCat").value.trim();
+    if (!label) { toast("Name the category first"); $("merchantNewCat").focus(); return; }
+    var key = createCategory(label, defaultCatIcon(slugify(label)));
+    if (key) confirmMerchant(key);
+  });
+  $("merchantNewCat").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); $("merchantCreateBtn").click(); }
   });
   $("merchantDismiss").addEventListener("click", function () {
     closeMerchantSheet(); feedback();
@@ -2632,11 +3037,12 @@
     var amt = parseFloat(String(rawAmt).replace(/[^0-9.]/g, ""));
     var name = merchant || note;
     if (!(amt > 0) || !name) {
-      /* half an intake: open Add prefilled rather than guessing */
-      if (amt > 0) $("amountInput").value = amt;
-      if (name) $("titleInput").value = name;
+      /* half an intake: open the logger prefilled rather than guessing */
       state.type = "expense";
-      openSheet(); syncSheet(); syncCatHint();
+      openSheet();
+      if (amt > 0) setAmount(amt);
+      if (name) $("titleInput").value = name;
+      syncSheet(); syncCatHint();
       return;
     }
     var sig = normMerchant(name) + "|" + amt.toFixed(2);
@@ -2649,7 +3055,7 @@
       addExpenseTx(name, amt, rule.cat, note && note !== name ? note : "");
       lastIntake = { sig: sig, at: Date.now() };
       renderAll(); go("home"); feedback();
-      toast("Added " + fmt(amt) + " · " + name + " · " + CATS[rule.cat].label);
+      toast("Added " + fmt(amt) + " · " + name + " · " + catLabel(rule.cat));
     } else {
       openMerchantSheet(name, amt, note, sig);
     }
@@ -2665,10 +3071,10 @@
       : "none yet";
     $("merchantRules").innerHTML = keys.length ? keys.map(function (k) {
       var r = merchantRules[k];
-      return '<div class="setrow" data-search="merchant rule ' + esc(r.name.toLowerCase()) + " " + esc(CATS[r.cat].label.toLowerCase()) + '">' +
+      return '<div class="setrow" data-search="merchant rule ' + esc(r.name.toLowerCase()) + " " + esc(catLabel(r.cat).toLowerCase()) + '">' +
         catDisc(r.cat) +
         '<span class="smeta"><span class="sname">' + esc(r.name) + "</span>" +
-        '<span class="ssub">→ ' + esc(CATS[r.cat].label) + " · auto-added every time</span></span>" +
+        '<span class="ssub">→ ' + esc(catLabel(r.cat)) + " · auto-added every time</span></span>" +
         '<button class="delacct" type="button" data-rule-del="' + esc(k) + '" aria-label="Forget rule for ' + esc(r.name) + '">✕</button></div>';
     }).join("")
     : '<div class="setrow" data-search="merchant rules none"><span class="smeta"><span class="sname">No merchant rules yet</span>' +
