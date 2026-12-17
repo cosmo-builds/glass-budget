@@ -37,14 +37,15 @@
     --edge: rgba(255,255,255,.14);
     --edge-soft: rgba(255,255,255,.08);
     --gold: #c9a86a;
+    /* clean card finish (balance + insights spent): matte panel with a
+       ultra-fine micro-lines, thin gold hairline, gold number only */
+    --gold-hairline: rgba(201,168,106,.42);
     --warn: #ffa02e;
     --green: #3ddc97;
     --red: #ff6b5e;
     /* money in/out — muted sage & coral, numbers only */
     --money-in: #82b89c;
     --money-out: #cf8b7c;
-    --money-in-light: #3d7f61;
-    --money-out-light: #b2604f;
     --sheet-ease: cubic-bezier(.32,.72,0,1);
     --sheet-spring: cubic-bezier(.3,1.08,.35,1);
     --serif: "Playfair Display", "Didot", "Bodoni MT", Georgia, serif;
@@ -135,44 +136,40 @@
   }
   .secthead .sub { font-size: 12px; color: var(--ink-50); font-weight: 600; font-variant-numeric: tabular-nums; }
 
-  /* balance — the one white card */
+  /* balance — matte dark panel, gold hairline, gold number only (finish: V3.4 block) */
   .balance {
-    background: #fff; color: #0a0a0a; border-radius: 24px; padding: 24px 24px 20px;
-    box-shadow: 0 24px 48px rgba(0,0,0,.55);
+    background: var(--panel); color: var(--ink); border: 1px solid var(--gold-hairline);
+    border-radius: 24px; padding: 24px 24px 20px;
     position: relative; overflow: hidden;
   }
-  .balance::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(118deg, rgba(0,0,0,.05) 0%, transparent 42%);
-  }
-  .balance .lbl { color: rgba(10,10,10,.45); display: flex; align-items: center; gap: 9px; }
-  .balance .lbl .live { width: 6px; height: 6px; border-radius: 50%; background: #0a0a0a; }
+  .balance .lbl { color: var(--ink-50); display: flex; align-items: center; gap: 9px; }
+  .balance .lbl .live { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
   .balance .amt {
     font-size: 44px; font-weight: 800; letter-spacing: -.035em; margin: 10px 0 4px;
-    font-variant-numeric: tabular-nums; line-height: 1;
+    font-variant-numeric: tabular-nums; line-height: 1; color: var(--gold);
   }
-  .balance .amt small { font-size: 16px; font-weight: 700; letter-spacing: .14em; color: rgba(10,10,10,.45); vertical-align: 10px; }
-  .balance .delta { font-size: 13px; font-weight: 700; color: rgba(10,10,10,.55); }
-  .balance .delta b { color: var(--money-in-light); }
-  .balance .delta b.neg { color: var(--money-out-light); }
-  .io { display: grid; grid-template-columns: 1fr 1fr; margin-top: 20px; border-top: 1px solid rgba(10,10,10,.1); position: relative; }
+  .balance .amt small { font-size: 16px; font-weight: 700; letter-spacing: .14em; color: var(--ink-30); vertical-align: 10px; }
+  .balance .delta { font-size: 13px; font-weight: 700; color: var(--ink-50); }
+  .balance .delta b { color: var(--money-in); }
+  .balance .delta b.neg { color: var(--money-out); }
+  .io { display: grid; grid-template-columns: 1fr 1fr; margin-top: 20px; border-top: 1px solid var(--edge-soft); position: relative; }
   .io .cell { padding: 15px 0 2px; }
-  .io .cell + .cell { border-left: 1px solid rgba(10,10,10,.1); padding-left: 20px; }
-  .io .t { font-size: 10px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: rgba(10,10,10,.45); }
+  .io .cell + .cell { border-left: 1px solid var(--edge-soft); padding-left: 20px; }
+  .io .t { font-size: 10px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--ink-50); }
   .io .v { font-size: 19px; font-weight: 800; letter-spacing: -.02em; margin-top: 5px; font-variant-numeric: tabular-nums; }
-  .io .v small { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: rgba(10,10,10,.4); vertical-align: 4px; }
-  #incomeAmt { color: var(--money-in-light); }
-  #spentAmt { color: var(--money-out-light); }
+  .io .v small { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--ink-30); vertical-align: 4px; }
+  #incomeAmt { color: var(--money-in); }
+  #spentAmt { color: var(--money-out); }
   .weekbars { display: flex; align-items: flex-end; gap: 8px; height: 58px; margin-top: 20px; position: relative; }
   .weekbars .col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; height: 100%; justify-content: flex-end; }
   .weekbars .bar {
     width: 100%; max-width: 15px; border-radius: 3px 3px 1px 1px; min-height: 4px;
-    background: #0a0a0a; opacity: .88;
+    background: var(--ink-30); opacity: 1;
     transition: height .7s cubic-bezier(.22,1,.36,1);
   }
   .weekbars .col.today .bar { background: var(--gold); opacity: 1; }
-  .weekbars .d { font-size: 9.5px; font-weight: 700; letter-spacing: .14em; color: rgba(10,10,10,.4); }
-  .weekbars .col.today .d { color: #0a0a0a; }
+  .weekbars .d { font-size: 9.5px; font-weight: 700; letter-spacing: .14em; color: var(--ink-30); }
+  .weekbars .col.today .d { color: var(--gold); }
 
   /* quick actions */
   .quickactions { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 26px; }
@@ -382,19 +379,19 @@
   .ins-cards { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
   .ins-card { padding:20px; margin-top:14px; }
   .ins-io { border-radius:22px; padding:20px; }
-  .ins-io.spent { background:#fff; color:#0a0a0a; box-shadow:0 24px 48px rgba(0,0,0,.55); }
+  .ins-io.spent { background:var(--panel); color:var(--ink); border:1px solid var(--gold-hairline); position:relative; overflow:hidden; }
   .ins-io.income { background:var(--panel); border:1px solid var(--edge-soft); }
   .ins-io .t { font-size:10px; font-weight:700; letter-spacing:.28em; text-transform:uppercase; }
-  .ins-io.spent .t { color:rgba(10,10,10,.45); }
+  .ins-io.spent .t { color:var(--ink-50); }
   .ins-io.income .t { color:var(--ink-50); }
   .ins-io .v { font-size:23px; font-weight:800; letter-spacing:-.03em; margin-top:9px; font-variant-numeric:tabular-nums; white-space:nowrap; }
-  .ins-io.spent .v { color:var(--money-out-light); }
+  .ins-io.spent .v { color:var(--money-out); }
   .ins-io.income .v { color:var(--money-in); }
   .ins-io .v small { font-size:11px; font-weight:800; letter-spacing:.12em; vertical-align:6px; }
-  .ins-io.spent .v small { color:rgba(10,10,10,.4); }
+  .ins-io.spent .v small { color:var(--ink-30); }
   .ins-io.income .v small { color:var(--ink-30); }
   .ins-io .s { font-size:11.5px; font-weight:600; margin-top:6px; }
-  .ins-io.spent .s { color:rgba(10,10,10,.55); }
+  .ins-io.spent .s { color:var(--ink-50); }
   .ins-io.income .s { color:var(--ink-50); }
   .ins-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; width:100%; border:0; background:none; text-align:left; color:var(--ink); padding:0; min-height:32px; }
   .ins-head .ht { font-size:10.5px; font-weight:700; letter-spacing:.3em; text-transform:uppercase; color:var(--ink-50); }
@@ -889,10 +886,15 @@
 
   /* rows stagger fade/slide (categories, largest, transactions, goals, stats) */
   .pane.active .ins-row, .ins-sheet.show .ins-row,
-  .pane.active .tx, .pane.active .goal, .pane.active .stat {
-    animation: rowIn .5s var(--ease-out) backwards;
-    animation-delay: calc(var(--i, 0) * 55ms);
+  .pane.active .tx-swipe, .pane.active .tx, .pane.active .goal, .pane.active .stat {
+    animation: rowIn .45s var(--ease-out) backwards;
+    animation-delay: calc(var(--i, 0) * 40ms);
   }
+  /* V3.4: the entrance runs on .tx-swipe (row + Delete as one unit).
+     Animating .tx itself faded/slid the row face away from the red
+     button underneath, so Delete bled through on every log row during
+     the tab-switch stagger. The face never animates on its own. */
+  .pane.active .tx-swipe .tx { animation: none; }
   .pane.active .stat:nth-child(2) { animation-delay: .06s; }
   .pane.active .stat:nth-child(3) { animation-delay: .12s; }
   .pane.active .stat:nth-child(4) { animation-delay: .18s; }
@@ -1033,10 +1035,9 @@
   #balanceLabel { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .balance-top { display:flex; align-items:center; justify-content:space-between; gap:14px; position:relative; z-index:1; }
   .home-acct { flex:0 1 60%; max-width:60%; min-height:36px; border-radius:999px; padding:7px 26px 7px 13px;
-    border:1px solid rgba(10,10,10,.16); background:rgba(10,10,10,.045); color:#0a0a0a;
+    border:1px solid var(--edge); background:var(--panel-2); color:var(--ink-90);
     font-size:12px; font-weight:800; outline:0; text-overflow:ellipsis; }
-  .home-acct:focus { border-color:rgba(10,10,10,.45); }
-  html.light .home-acct { border-color:rgba(255,255,255,.24); background:rgba(255,255,255,.08); color:#fff; color-scheme:dark; }
+  .home-acct:focus { border-color:var(--gold-hairline); }
   .acct { width:100%; border:0; background:none; text-align:left; color:var(--ink); }
   .acct .bal small, .tx .amt small { font-size:10px; font-weight:800; letter-spacing:.1em; color:var(--ink-30); margin-right:5px; }
   .acct .sel-dot { flex:0 0 auto; width:7px; height:7px; border-radius:50%; background:var(--gold); opacity:0; }
@@ -1158,33 +1159,15 @@
   html.light .meter i.warn { background: #dd7a00; }
   html.light .budget .left.warn { color: #c96a00; }
   html.light .meter i.over { background: var(--red); }
-  /* the white cards invert to black in light mode */
-  html.light .balance, html.light .startzero, html.light .ins-io.spent {
+  /* balance/spent follow the panel in light mode; only startzero inverts to black */
+  html.light .startzero {
     background: #0a0a0a; color: #fff; box-shadow: 0 24px 48px rgba(10,10,10,.28); }
-  html.light .balance::before { background: linear-gradient(118deg, rgba(255,255,255,.08), transparent 42%); }
-  html.light .balance .lbl, html.light .ins-io.spent .t { color: rgba(255,255,255,.5); }
-  html.light .balance .lbl .live { background: #fff; }
-  html.light .balance .amt small, html.light .ins-io.spent .v small { color: rgba(255,255,255,.45); }
-  html.light .balance .delta { color: rgba(255,255,255,.6); }
-  html.light .balance .delta b { color: #82b89c; }
-  html.light .balance .delta b.neg { color: #cf8b7c; }
-  html.light .io { border-top-color: rgba(255,255,255,.14); }
-  html.light .io .cell + .cell { border-left-color: rgba(255,255,255,.14); }
-  html.light .io .t { color: rgba(255,255,255,.5); }
-  html.light .io .v small { color: rgba(255,255,255,.45); }
-  html.light #incomeAmt { color: #82b89c; }
-  html.light #spentAmt, html.light .ins-io.spent .v { color: #cf8b7c; }
-  html.light .weekbars .bar { background: #fff; }
-  html.light .weekbars .col.today .bar { background: var(--gold); }
-  html.light .weekbars .d { color: rgba(255,255,255,.45); }
-  html.light .weekbars .col.today .d { color: #fff; }
   html.light .profile input { color: #fff; }
   html.light .profile .psub { color: rgba(255,255,255,.5); }
   html.light .startzero p { color: rgba(255,255,255,.66); }
   html.light .startzero .lbl { color: rgba(255,255,255,.5); }
   html.light .startzero .zbtn { background: #fff; color: #0a0a0a; box-shadow: 4px 4px 0 rgba(255,255,255,.28); }
   html.light .startzero .zbtn.armed { background: #c93a2e; color: #fff; }
-  html.light .ins-io.spent .s { color: rgba(255,255,255,.6); }
   /* primary buttons invert */
   html.light .chip[aria-pressed="true"], html.light .neopop, html.light .cta, html.light .copybtn,
   html.light .addrow button, html.light .pinset button, html.light .tab.add .plus, html.light .key.save,
@@ -1291,7 +1274,7 @@
   /* Swipe-left quick delete on Log + Recent rows */
   .txlist { padding:4px 0; overflow:hidden; }
   .txlist .empty { margin-top:0; }
-  .tx-swipe { position:relative; overflow:hidden; }
+  .tx-swipe { position:relative; overflow:hidden; background:var(--panel); }
   .tx-swipe + .tx-swipe { border-top:1px solid var(--edge-soft); }
   .tx-swipe .tx {
     position:relative; z-index:1; padding:13px 20px; background:var(--panel);
@@ -1299,13 +1282,22 @@
     transition:none; will-change:transform;
   }
   .tx-swipe .tx:active { transform:none; }
-  .tx-swipe .tx.snap { transition:transform .34s cubic-bezier(.22,1,.36,1); }
+  .tx-swipe .tx.snap { transition:transform .38s cubic-bezier(.22,1,.36,1); }
   .tx-swipe-del {
     position:absolute; top:0; right:0; bottom:0; z-index:0; width:88px;
     border:0; padding:0; background:#c93a2e; color:#fff;
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
     font-size:10px; font-weight:800; letter-spacing:.18em; text-transform:uppercase;
+    /* V3.4: invisible until this row is actually swiped (or keyboard-
+       focused open). The delayed hide lets the row slide back over it
+       on close instead of the red vanishing mid-snap. */
+    visibility:hidden; transition:visibility 0s linear .38s;
   }
+  .tx-swipe.swiping .tx-swipe-del,
+  .tx-swipe.open .tx-swipe-del,
+  .tx-swipe.full .tx-swipe-del { visibility:visible; transition-delay:0s; }
+  /* instant reset on tab change: no red, no slide, no leftovers */
+  .tx-swipe.reset .tx-swipe-del { visibility:hidden !important; transition:none; }
   .tx-swipe-del svg { width:19px; height:19px; }
   .tx-swipe-del:active { transform:none; background:#b02f24; }
   .tx-swipe.full .tx-swipe-del { background:#b02f24; }
@@ -1330,6 +1322,45 @@
   html.light .ins-date { background:rgba(10,10,10,.05); }
   html.light .ins-date:focus-within { border-color:rgba(10,10,10,.45); }
   html.light .ins-date-text { color:var(--ink); }
+  /* ---------- V3.4 · clean minimal finish: balance + insights spent ----------
+     Leather grain out. Barely-there ultra-fine diagonal micro-lines under
+     a soft radial light from the top corner — reads as a premium matte
+     surface, not a pattern. Gold hairline + gold number unchanged.
+     Dial back = delete this block (V3.2 clean kept as amm-v3.2-clean.html). */
+  .balance, .ins-io.spent {
+    background:
+      radial-gradient(120% 140% at 12% -10%, rgba(255,255,255,.055), transparent 52%),
+      radial-gradient(90% 110% at 88% 115%, rgba(201,168,106,.045), transparent 55%),
+      linear-gradient(160deg, var(--panel-2), var(--panel) 62%);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.05),
+      inset 0 -18px 30px rgba(0,0,0,.16);
+  }
+  .balance::before, .ins-io.spent::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(135deg,
+      rgba(255,255,255,.02) 0, rgba(255,255,255,.02) 1px,
+      transparent 1px, transparent 5px);
+    -webkit-mask-image: linear-gradient(155deg, #000 0%, rgba(0,0,0,.55) 55%, transparent 96%);
+            mask-image: linear-gradient(155deg, #000 0%, rgba(0,0,0,.55) 55%, transparent 96%);
+  }
+  /* keep every number and label crisp above the finish */
+  .balance > *, .ins-io.spent > * { position: relative; z-index: 1; }
+  html.light .balance, html.light .ins-io.spent {
+    background:
+      radial-gradient(120% 140% at 12% -10%, rgba(255,255,255,.65), transparent 52%),
+      radial-gradient(90% 110% at 88% 115%, rgba(201,168,106,.07), transparent 55%),
+      linear-gradient(160deg, var(--panel-2), var(--panel) 62%);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.7),
+      inset 0 -18px 30px rgba(10,10,10,.04);
+  }
+  html.light .balance::before, html.light .ins-io.spent::before {
+    background-image: repeating-linear-gradient(135deg,
+      rgba(10,10,10,.022) 0, rgba(10,10,10,.022) 1px,
+      transparent 1px, transparent 5px);
+  }
 </style>
 </head>
 <body>
@@ -1875,8 +1906,8 @@
                 <div class="panel">
                   <div class="setrow" data-search="version about amm ajmals money manager">
                     <span class="about-logo amm-logo" aria-hidden="true"><svg class="amm-crown" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 8.5 7.2 12 12 5.5 16.8 12 21 8.5 19.4 17.5H4.6L3 8.5Z"/></svg><span class="amm-word">amm.</span></span>
-                    <span class="smeta"><span class="sname">A.M.M</span><span class="ssub">Ajmal's Money Manager · leather edition</span></span>
-                    <span class="sval" id="versionLabel">V3.0</span>
+                    <span class="smeta"><span class="sname">A.M.M</span><span class="ssub">Ajmal's Money Manager</span></span>
+                    <span class="sval" id="versionLabel">V3.4</span>
                   </div>
                   <div class="setrow" data-search="made for ajmal">
                     <span class="smeta"><span class="sname">Made for</span><span class="ssub">One person, no accounts, no ads</span></span>
@@ -2092,7 +2123,7 @@
   "use strict";
 
   /* Bump on every preview build; shown in Settings -> About. */
-  var VERSION = "V3.0";
+  var VERSION = "V3.4";
 
   var ICONS = {
     food:      '<path d="M7 3v7M4.5 3v4a2.5 2.5 0 0 0 5 0V3M7 13v8M17.5 3c-1.8 1.6-2.7 4-2.7 6.2 0 2 .9 3.3 2.7 3.3V21"/>',
@@ -2466,8 +2497,8 @@
       : cat + (note ? ", " + note : "") + ", " + (pos ? "money in " : "money out ");
     /* Swipe-left quick delete (Log + Recent): the red Delete action sits
        under the row; a short swipe reveals it, a full swipe deletes. */
-    return '<div class="tx-swipe">' +
-      '<div class="tx" style="--i:' + (i || 0) + '" data-tx="' + t.id + '" role="button" tabindex="0" aria-label="' +
+    return '<div class="tx-swipe" style="--i:' + Math.min(i || 0, 8) + '">' +
+      '<div class="tx" data-tx="' + t.id + '" role="button" tabindex="0" aria-label="' +
       esc(ariaWhat) + " " + fmt(t.amount, cur) + '. Swipe left to delete">' +
       '<span class="disc-ic" aria-hidden="true">' + icon(transfer ? "transfer" : t.cat) + "</span>" +
       '<span class="meta"><span class="name">' + esc(cat) + (t.recur ? ' <span style="color:var(--gold)">↻</span>' : "") + "</span>" +
@@ -3242,6 +3273,7 @@
   }
   var TAB_ORDER = ["home", "log", "plan", "insights", "settings"];
   function go(tab) {
+    if (typeof resetAllSwipes === "function") resetAllSwipes();
     var dir = TAB_ORDER.indexOf(tab) >= TAB_ORDER.indexOf(state.tab) ? "from-right" : "from-left";
     state.tab = tab;
     document.querySelectorAll(".tab[data-tab]").forEach(function (b) {
@@ -3325,7 +3357,7 @@
   var SWIPE_REVEAL = 88;
   function closeSwipe(wrap) {
     if (!wrap) return;
-    wrap.classList.remove("open", "full");
+    wrap.classList.remove("open", "full", "swiping");
     var row = wrap.querySelector(".tx[data-tx]");
     var btn = wrap.querySelector(".tx-swipe-del");
     if (row) { row.classList.add("snap"); row.style.transform = ""; }
@@ -3336,10 +3368,24 @@
       if (w !== except) closeSwipe(w);
     });
   }
+  /* V3.4: tab change / re-render starts every row closed and clean —
+     no open Delete, no leftover transform, no red in the stagger. */
+  function resetAllSwipes() {
+    swipe = null;
+    document.querySelectorAll(".tx-swipe").forEach(function (w) {
+      w.classList.remove("open", "full", "swiping");
+      w.classList.add("reset");
+      var row = w.querySelector(".tx[data-tx]");
+      var btn = w.querySelector(".tx-swipe-del");
+      if (row) { row.classList.remove("snap"); row.style.transform = ""; }
+      if (btn) btn.style.width = "";
+    });
+  }
   var swipe = null;
   document.addEventListener("pointerdown", function (e) {
     if (!e.target.closest) return;
     var wrap = e.target.closest(".tx-swipe");
+    if (wrap) wrap.classList.remove("reset");
     closeAllSwipes(wrap);
     var row = e.target.closest(".tx[data-tx]");
     if (!row || !wrap || e.target.closest("[data-del]")) { swipe = null; return; }
@@ -3359,13 +3405,14 @@
       if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { swipe = null; return; }
       if (Math.abs(dx) < 8 || Math.abs(dx) <= Math.abs(dy)) return;
       swipe.active = true;
+      swipe.wrap.classList.add("swiping");
       swipe.row.classList.remove("snap");
       try { swipe.row.setPointerCapture(e.pointerId); } catch (err) {}
     }
     var width = swipe.wrap.offsetWidth || 320;
     var x = Math.max(-width, Math.min(0, swipe.base + dx));
     swipe.x = x;
-    swipe.row.style.transform = "translateX(" + x + "px)";
+    swipe.row.style.transform = "translate3d(" + x + "px,0,0)";
     if (swipe.btn) swipe.btn.style.width = Math.max(SWIPE_REVEAL, -x) + "px";
     swipe.wrap.classList.toggle("full", x <= -Math.min(180, width * 0.45));
     if (e.cancelable) e.preventDefault();
@@ -3381,15 +3428,16 @@
     sw.row.classList.add("snap");
     if (!cancelled && sw.x <= -threshold) {
       /* full swipe: slide out, then delete with Undo */
+      sw.wrap.classList.remove("swiping");
       sw.wrap.classList.add("full");
-      sw.row.style.transform = "translateX(" + (-width) + "px)";
+      sw.row.style.transform = "translate3d(" + (-width) + "px,0,0)";
       if (sw.btn) sw.btn.style.width = width + "px";
       var gone = txs.filter(function (t) { return t.id === sw.id; })[0];
       setTimeout(function () { deleteTxWithUndo(gone); }, 190);
     } else if (!cancelled && sw.x < -SWIPE_REVEAL / 2) {
-      sw.wrap.classList.remove("full");
+      sw.wrap.classList.remove("full", "swiping");
       sw.wrap.classList.add("open");
-      sw.row.style.transform = "translateX(" + (-SWIPE_REVEAL) + "px)";
+      sw.row.style.transform = "translate3d(" + (-SWIPE_REVEAL) + "px,0,0)";
       if (sw.btn) sw.btn.style.width = SWIPE_REVEAL + "px";
     } else {
       closeSwipe(sw.wrap);
@@ -3406,11 +3454,12 @@
     var btn = e.target.closest && e.target.closest(".tx-swipe-del");
     if (!btn) return;
     var wrap = btn.closest(".tx-swipe");
+    if (wrap) wrap.classList.remove("reset");
     closeAllSwipes(wrap);
     if (wrap && !wrap.classList.contains("open")) {
       wrap.classList.add("open");
       var row = wrap.querySelector(".tx[data-tx]");
-      if (row) { row.classList.add("snap"); row.style.transform = "translateX(" + (-SWIPE_REVEAL) + "px)"; }
+      if (row) { row.classList.add("snap"); row.style.transform = "translate3d(" + (-SWIPE_REVEAL) + "px,0,0)"; }
     }
   });
   document.addEventListener("focusout", function (e) {
