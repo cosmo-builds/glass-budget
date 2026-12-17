@@ -652,6 +652,32 @@
   .goal .remove:hover, .setrow .delacct:hover { color: var(--red); }
   .setrow .delacct { padding: 8px 0 8px 10px; font-size: 15px; letter-spacing: 0; }
   .acctpick { margin-top: 0; }
+
+  /* ---------- v2: merchant automation ---------- */
+  .cathint { margin-top: 12px; font-size: 12.5px; font-weight: 600; color: var(--ink-50); line-height: 1.5; }
+  .cathint b { color: var(--gold); }
+  .merchant-amt { text-align: center; font-size: 52px; font-weight: 800; letter-spacing: -.04em; font-variant-numeric: tabular-nums; line-height: 1.05; }
+  .merchant-amt small { font-size: 13px; letter-spacing: .22em; color: var(--ink-30); vertical-align: 22px; margin-right: 8px; }
+  .merchant-name { text-align: center; font-family: var(--serif); font-size: 24px; font-weight: 600; text-transform: lowercase; margin-top: 8px; overflow-wrap: anywhere; }
+  .merchant-sub { text-align: center; color: var(--ink-50); font-size: 13px; font-weight: 600; line-height: 1.55; margin: 8px 6px 0; }
+  .suggest-btn { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 16px 18px; border-radius: 18px; border: 1px solid #fff; background: #fff; color: #0a0a0a; box-shadow: 4px 4px 0 rgba(255,255,255,.25); transition: transform .12s ease, box-shadow .12s ease; }
+  .suggest-btn:active { transform: translate(4px, 4px); box-shadow: none; }
+  .suggest-btn .disc-ic { background: #0a0a0a; border-color: #0a0a0a; color: #fff; }
+  .suggest-btn .meta { flex: 1; min-width: 0; }
+  .suggest-btn .name { display: block; font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+  .suggest-btn .sub { display: block; font-size: 12px; font-weight: 700; color: rgba(10,10,10,.55); margin-top: 2px; line-height: 1.45; }
+  .suggest-btn .tick { font-size: 18px; font-weight: 800; }
+  .dismissbtn { width: 100%; margin-top: 18px; border: 0; background: none; padding: 14px; min-height: 48px; font-size: 11px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-50); }
+  .setgroup .panel.auto-card { padding: 20px; }
+  .auto-card h4 { margin: 0 0 6px; font-family: var(--serif); font-weight: 600; font-size: 23px; text-transform: lowercase; }
+  .auto-card p { margin: 0; color: var(--ink-50); font-size: 13px; font-weight: 600; line-height: 1.6; }
+  .auto-steps { margin: 16px 0 0; padding: 0; list-style: none; counter-reset: step; }
+  .auto-steps li { position: relative; padding: 0 0 12px 38px; color: var(--ink-70); font-size: 13.5px; font-weight: 600; line-height: 1.55; }
+  .auto-steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--edge); display: grid; place-items: center; font-size: 11px; font-weight: 800; color: #fff; }
+  .auto-steps b { color: #fff; }
+  .auto-url { margin-top: 6px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid var(--edge-soft); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.6; color: var(--ink-90); overflow-wrap: anywhere; }
+  .copybtn { width: 100%; margin-top: 12px; border: 0; border-radius: 8px; padding: 15px; min-height: 50px; background: #fff; color: #0a0a0a; font-size: 11.5px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; box-shadow: 4px 4px 0 rgba(255,255,255,.28); transition: transform .12s ease, box-shadow .12s ease; }
+  .copybtn:active { transform: translate(4px, 4px); box-shadow: none; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
   }
@@ -981,11 +1007,33 @@
               </div>
 
               <div class="setgroup">
+                <div class="secthead"><h3>Automation</h3><span class="sub" id="rulesSub"></span></div>
+                <div class="panel auto-card" data-search="automation shortcuts apple pay wallet tap to pay transaction merchant auto add">
+                  <h4>apple pay, auto-logged.</h4>
+                  <p>Tap to pay, and the expense lands here by itself. The first time a merchant shows up you pick its category once — after that, every purchase from that merchant is added to that category automatically.</p>
+                  <ol class="auto-steps">
+                    <li>Open <b>Shortcuts</b> → <b>Automation</b> → <b>+</b> → <b>Transaction</b></li>
+                    <li>Pick your card, choose <b>Run Immediately</b></li>
+                    <li>Add the <b>Open URL</b> action and paste this link:</li>
+                  </ol>
+                  <div class="auto-url" id="shortcutUrl">https://cosmo-builds.github.io/glass-budget/app.html?amount=[Amount]&amp;merchant=[Merchant]</div>
+                  <button class="copybtn" type="button" id="copyShortcutBtn">Copy Shortcut URL</button>
+                  <ol class="auto-steps" start="4" style="counter-reset:step 3;margin-top:18px">
+                    <li>Replace <b>[Amount]</b> and <b>[Merchant]</b> with the Shortcut variables <b>Amount</b> and <b>Merchant</b> from the Transaction trigger</li>
+                    <li>Pay with Apple Pay — known merchants add themselves, new ones ask you once</li>
+                  </ol>
+                  <p>Works for tap-to-pay in person. Online Apple Pay purchases don’t trigger the Transaction automation.</p>
+                </div>
+                <div class="secthead"><h3>Merchant rules</h3><span class="sub">categorised once, remembered</span></div>
+                <div class="panel" id="merchantRules"></div>
+              </div>
+
+              <div class="setgroup">
                 <div class="secthead"><h3>Data</h3><span class="sub" id="dataCounts"></span></div>
                 <div class="startzero" data-search="start fresh zero empty clear delete reset new install">
                   <div class="lbl">Your data</div>
                   <h4>start from zero.</h4>
-                  <p>Everything you add is saved on this device and stays here between launches. Want a clean slate? Clear it all back to 0 — transactions, goals, recurring, accounts and budget limits.</p>
+                  <p>Everything you add is saved on this device and stays here between launches. Want a clean slate? Clear it all back to 0 — transactions, goals, recurring, accounts, budget limits and merchant rules.</p>
                   <button class="zbtn" type="button" id="startFreshBtn">Start fresh — clear to 0</button>
                 </div>
                 <div class="panel" style="margin-top:14px">
@@ -1014,7 +1062,7 @@
                 <div class="panel">
                   <div class="setrow" data-search="version about glassbudget">
                     <span class="smeta"><span class="sname">GlassBudget</span><span class="ssub">Black &amp; white edition</span></span>
-                    <span class="sval">v1.0</span>
+                    <span class="sval">v2.0</span>
                   </div>
                   <div class="setrow" data-search="made for ajmal">
                     <span class="smeta"><span class="sname">Made for</span><span class="ssub">One person, no accounts, no ads</span></span>
@@ -1074,6 +1122,7 @@
           </div>
           <div class="lbl2">Category</div>
           <div class="catgrid" id="catGrid"></div>
+          <div class="cathint" id="catHint" hidden></div>
           <div id="acctPickWrap" hidden>
             <div class="lbl2">Account</div>
             <div class="chips acctpick" id="acctPick" role="group" aria-label="Account"></div>
@@ -1093,6 +1142,20 @@
         <div class="sheet ins-sheet" id="insSheet" role="dialog" aria-modal="true" aria-label="Insight detail">
           <div class="grab" aria-hidden="true"></div>
           <div id="insSheetBody"></div>
+        </div>
+
+        <div class="scrim" id="merchantScrim"></div>
+        <div class="sheet" id="merchantSheet" role="dialog" aria-modal="true" aria-label="New merchant — pick a category">
+          <div class="grab" aria-hidden="true"></div>
+          <h3>new merchant.</h3>
+          <div class="merchant-amt" id="merchantAmt"></div>
+          <div class="merchant-name" id="merchantName"></div>
+          <p class="merchant-sub" id="merchantSub"></p>
+          <div class="lbl2" id="merchantSuggestLbl">Suggested category</div>
+          <div id="merchantSuggest"></div>
+          <div class="lbl2">Or pick another</div>
+          <div class="catgrid" id="merchantCats"></div>
+          <button class="dismissbtn" type="button" id="merchantDismiss">Not now — don’t add</button>
         </div>
 
         <div class="lock" id="lockScreen" role="dialog" aria-modal="true" aria-label="Locked">
@@ -1175,6 +1238,11 @@
   var txs = [];
   var goals = [];
   var recurring = [];
+  /* v2 merchant memory: normalised merchant -> { name, cat }.
+     Categorise a merchant once; it auto-applies forever after. */
+  var merchantRules = {};
+  var rulesLoaded = false;
+  var lastIntake = null; /* { sig, at } — guards Shortcut double-fires */
 
 
   var SET = {
@@ -1729,6 +1797,7 @@
         v: 1, txs: txs, goals: goals, recurring: recurring, accounts: ACCOUNTS,
         budgetLimits: BUDGETS.map(function (b) { return b.limit; }),
         customCats: customCats, addCats: ADD_CATS, settings: SET,
+        merchantRules: merchantRules, lastIntake: lastIntake,
         nextId: nextId, donutVariant: ins.donutVariant
       });
       try { localStorage.setItem(STORE_KEY, payload); } catch (e) {}
@@ -1749,6 +1818,10 @@
     if (d.customCats) Object.keys(d.customCats).forEach(function (k) { CATS[k] = d.customCats[k]; });
     if (Array.isArray(d.addCats) && d.addCats.length) ADD_CATS = d.addCats.filter(function (k) { return CATS[k]; });
     if (d.settings) Object.keys(SET).forEach(function (k) { if (k in d.settings) SET[k] = d.settings[k]; });
+    if (d.merchantRules && typeof d.merchantRules === "object") {
+      merchantRules = d.merchantRules; rulesLoaded = true;
+    }
+    if (d.lastIntake && typeof d.lastIntake === "object") lastIntake = d.lastIntake;
     if (typeof d.nextId === "number" && d.nextId > 0) nextId = d.nextId;
     if (d.donutVariant === "A" || d.donutVariant === "B") ins.donutVariant = d.donutVariant;
   }
@@ -1761,6 +1834,7 @@
   /* Native shell can restore mirrored data by calling this after load. */
   window.__glassBudgetRestore = function (json) {
     try { applyData(typeof json === "string" ? JSON.parse(json) : json); } catch (e) { return; }
+    if (!rulesLoaded && txs.length) seedRulesFromHistory();
     $("profileName").value = SET.profileName || "ajmal";
     applyTheme(); syncGreeting(); renderAll();
   };
@@ -1864,14 +1938,36 @@
   });
 
   /* add sheet */
+  var catTouched = false;
   function renderCats() {
     $("catGrid").innerHTML = ADD_CATS.map(function (k) {
       return '<button class="cat" type="button" data-cat="' + k + '" aria-pressed="' + (state.cat === k) + '">' +
         '<span class="disc-ic">' + icon(k) + "</span>" + esc(CATS[k].label) + "</button>";
     }).join("");
     document.querySelectorAll("[data-cat]").forEach(function (b) {
-      b.addEventListener("click", function () { state.cat = b.dataset.cat; renderCats(); });
+      b.addEventListener("click", function () { state.cat = b.dataset.cat; catTouched = true; renderCats(); syncCatHint(); });
     });
+  }
+  /* Merchant memory first, AI suggestion second — shown before saving,
+     never overriding a category you tapped yourself. */
+  function syncCatHint() {
+    var hint = $("catHint"), name = $("titleInput").value.trim();
+    if (state.type !== "expense" || !name) { hint.hidden = true; return; }
+    var rule = findRule(name);
+    if (rule) {
+      if (!catTouched && state.cat !== rule.cat) { state.cat = rule.cat; renderCats(); }
+      hint.innerHTML = "<b>" + esc(rule.name) + "</b> always goes to <b>" + esc(CATS[rule.cat].label) + "</b> — remembered.";
+      hint.hidden = false;
+      return;
+    }
+    var guess = SET.autoCat ? suggestCat(name) : null;
+    if (guess) {
+      if (!catTouched && state.cat !== guess) { state.cat = guess; renderCats(); }
+      hint.innerHTML = "Suggested: <b>" + esc(CATS[guess].label) + "</b> — tap another category to change it. Saving remembers this merchant.";
+      hint.hidden = false;
+      return;
+    }
+    hint.hidden = true;
   }
   function syncSheet() {
     var income = state.type === "income";
@@ -1902,7 +1998,8 @@
     });
   }
   function openSheet() {
-    renderCats(); renderAcctPick(); syncSheet();
+    catTouched = false;
+    renderCats(); renderAcctPick(); syncSheet(); syncCatHint();
     $("scrim").classList.add("show");
     $("sheet").classList.add("show");
   }
@@ -1912,9 +2009,10 @@
   }
   $("addBtn").addEventListener("click", openSheet);
   $("scrim").addEventListener("click", closeSheet);
-  $("segExpense").addEventListener("click", function () { state.type = "expense"; if (state.cat === "income") state.cat = "food"; renderCats(); syncSheet(); });
-  $("segIncome").addEventListener("click", function () { state.type = "income"; state.cat = "income"; renderCats(); syncSheet(); });
+  $("segExpense").addEventListener("click", function () { state.type = "expense"; if (state.cat === "income") state.cat = "food"; catTouched = false; renderCats(); syncSheet(); syncCatHint(); });
+  $("segIncome").addEventListener("click", function () { state.type = "income"; state.cat = "income"; renderCats(); syncSheet(); syncCatHint(); });
   $("amountInput").addEventListener("input", syncSheet);
+  $("titleInput").addEventListener("input", syncCatHint);
   document.querySelectorAll("[data-quick]").forEach(function (b) {
     b.addEventListener("click", function () {
       var cur = parseFloat($("amountInput").value) || 0;
@@ -1926,11 +2024,10 @@
   $("saveBtn").addEventListener("click", function () {
     var amt = parseFloat($("amountInput").value);
     if (!(amt > 0)) return;
-    var name = $("titleInput").value.trim() || CATS[state.cat].label;
-    if (SET.autoCat && state.type === "expense") {
-      var guess = guessCat(name);
-      if (guess) state.cat = guess;
-    }
+    var typedName = $("titleInput").value.trim();
+    var name = typedName || CATS[state.cat].label;
+    /* categorise once: this merchant now auto-applies to this category */
+    if (state.type === "expense" && typedName) saveRule(typedName, state.cat);
     var now = new Date();
     var hh = now.getHours(), mm = ("0" + now.getMinutes()).slice(-2);
     var ampm = hh >= 12 ? "pm" : "am"; hh = hh % 12 || 12;
@@ -1944,7 +2041,7 @@
     if (state.recur) {
       recurring.unshift({ name: name, cat: state.cat, amount: amt, when: ordinal(now.getDate()), on: true });
     }
-    $("amountInput").value = ""; $("titleInput").value = ""; state.recur = false;
+    $("amountInput").value = ""; $("titleInput").value = ""; state.recur = false; catTouched = false;
     renderAll(); closeSheet(); go("home"); feedback();
     toast((state.type === "income" ? "+" : "−") + fmt(amt) + " · " + name);
   });
@@ -1964,26 +2061,7 @@
     var suf = (n % 10 === 1 && n !== 11) ? "st" : (n % 10 === 2 && n !== 12) ? "nd" : (n % 10 === 3 && n !== 13) ? "rd" : "th";
     return n + suf;
   }
-  function guessCat(name) {
-    var n = name.toLowerCase();
-    var rules = [
-      ["coffee", ["karak", "coffee", "cafe", "chai", "tea"]],
-      ["transport", ["petrol", "salik", "taxi", "metro", "bus", "fuel", "adnoc", "enoc"]],
-      ["groceries", ["lulu", "grocer", "viva", "carrefour", "supermarket"]],
-      ["fun", ["netflix", "spotify", "movie", "cinema", "game"]],
-      ["bills", ["dewa", "bill", "rent", "internet", "etisalat", "du ", "icloud"]],
-      ["health", ["pharmacy", "doctor", "gym", "clinic"]],
-      ["car", ["car wash", "tyre", "tire", "garage", "service"]],
-      ["shopping", ["sneaker", "shoes", "amazon", "noon", "mall", "clothes"]],
-      ["food", ["biryani", "dinner", "lunch", "burger", "pizza", "restaurant", "shawarma"]]
-    ];
-    for (var i = 0; i < rules.length; i++) {
-      for (var j = 0; j < rules[i][1].length; j++) {
-        if (n.indexOf(rules[i][1][j]) > -1) return rules[i][0];
-      }
-    }
-    return null;
-  }
+  function guessCat(name) { return suggestCat(name); }
   var audioCtx = null;
   function feedback() {
     if (SET.haptics && navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
@@ -2065,6 +2143,7 @@
     }).join("") : '<option value="">No accounts yet</option>';
     def.value = ACCOUNTS.some(function (a) { return a.name === SET.defaultAccount; })
       ? SET.defaultAccount : (ACCOUNTS.length ? ACCOUNTS[0].name : "");
+    renderMerchantRules();
     syncSettings();
   }
 
@@ -2302,6 +2381,7 @@
     });
 
     if (imported) {
+      seedRulesFromHistory();
       txs.sort(function (a, b) {
         if (a.date !== b.date) return a.date < b.date ? 1 : -1;
         return txTimeMinutes(b) - txTimeMinutes(a);
@@ -2344,7 +2424,8 @@
   $("exportJsonBtn").addEventListener("click", function () {
     download("glassbudget-backup.json", JSON.stringify({
       exportedAt: new Date().toISOString(), currency: SET.currency,
-      transactions: txs, goals: goals, recurring: recurring, budgets: BUDGETS
+      transactions: txs, goals: goals, recurring: recurring, budgets: BUDGETS,
+      merchantRules: merchantRules
     }, null, 2), "application/json");
     feedback(); toast("Backup downloaded");
   });
@@ -2369,11 +2450,244 @@
     btn.textContent = "Start fresh — clear to 0";
     btn.classList.remove("armed");
     txs = []; goals = []; recurring = []; ACCOUNTS = []; OPENING = 0;
+    merchantRules = {}; lastIntake = null;
     BUDGETS.forEach(function (b) { b.limit = 0; });
     SET.defaultAccount = ""; state.account = "";
     state.hide = false; syncEye();
     renderAll(); go("home"); feedback();
     toast("Fresh start — balance " + fmt(0));
+  });
+
+  /* ---------- v2: merchant rules, suggestions, Shortcut intake ---------- */
+  function normMerchant(name) {
+    var stop = { llc: 1, l: 1, c: 1, uae: 1, dubai: 1, abu: 1, dhabi: 1, sharjah: 1, ajman: 1, branch: 1, store: 1, shop: 1, outlet: 1, the: 1 };
+    return String(name || "").toLowerCase()
+      .replace(/&/g, " and ")
+      .replace(/[^a-z0-9]+/g, " ")
+      .split(" ")
+      .filter(function (w) { return w && !stop[w] && !/^\d+$/.test(w); })
+      .join(" ")
+      .trim();
+  }
+  function findRule(name) {
+    var key = normMerchant(name);
+    if (!key) return null;
+    if (merchantRules[key] && CATS[merchantRules[key].cat]) {
+      return { key: key, name: merchantRules[key].name, cat: merchantRules[key].cat };
+    }
+    /* branch variants: "ENOC Petrol Station" still matches an "ENOC" rule */
+    var best = null;
+    Object.keys(merchantRules).forEach(function (k) {
+      if (k.length < 3 || !CATS[merchantRules[k].cat]) return;
+      if (key.indexOf(k) > -1 || k.indexOf(key) > -1) {
+        if (!best || k.length > best.key.length) {
+          best = { key: k, name: merchantRules[k].name, cat: merchantRules[k].cat };
+        }
+      }
+    });
+    return best;
+  }
+  function saveRule(name, cat) {
+    var key = normMerchant(name);
+    if (!key || !CATS[cat] || cat === "income") return;
+    merchantRules[key] = { name: String(name).trim(), cat: cat };
+  }
+  function pickCat(keys) {
+    for (var i = 0; i < keys.length; i++) if (CATS[keys[i]]) return keys[i];
+    return null;
+  }
+  /* AI suggestion: keyword heuristics over the merchant name.
+     Prefers your own categories (Petrol, Parking…) when they exist. */
+  function suggestCat(name) {
+    var n = " " + normMerchant(name) + " ";
+    var has = function () {
+      for (var i = 0; i < arguments.length; i++) if (n.indexOf(arguments[i]) > -1) return true;
+      return false;
+    };
+    if (has("petrol", "fuel", "enoc", "adnoc", "eppco", "emarat", "gas station")) return pickCat(["petrol", "transport", "car"]);
+    if (has("parking", "mpark", "park ")) return pickCat(["parking", "car", "transport"]);
+    if (has("pharmacy", "clinic", "hospital", "doctor", "medical", "dental")) return pickCat(["health"]);
+    if (has("supermarket", "grocer", "hypermarket", "lulu", "carrefour", "viva", "spinneys", "choithrams", "union coop", "west zone", "nesto", "safari mall")) return pickCat(["groceries"]);
+    if (has("karak", "cafe", "restaurant", "biryani", "shawarma", "burger", "pizza", "bakery", "kitchen", "grill", "dining", "eats", "talabat", "deliveroo", "zomato", "kfc", "mcdonald", "hardee", "subway", "dinner", "lunch", "breakfast", "food")) return pickCat(["food"]);
+    if (has("coffee", "starbucks", "costa", "chai", "tea house")) return pickCat(["coffee", "food"]);
+    if (has("salik", "taxi", "metro", "bus", "uber", "careem", "transport", "nol")) return pickCat(["transport", "car"]);
+    if (has("car wash", "tyre", "tire", "garage", "auto service", "workshop")) return pickCat(["car-maintenance", "car", "transport"]);
+    if (has("netflix", "spotify", "cinema", "movie", "vox", "reel", "game", "steam", "playstation")) return pickCat(["subscriptions", "movies", "fun"]);
+    if (has("dewa", "etisalat", "internet", "rent", "bill", "icloud", "recharge", "sewa", "addc")) return pickCat(["bills", "recharge"]);
+    if (has("gym", "fitness")) return pickCat(["health"]);
+    if (has("amazon", "noon", "mall", "perfume", "clothes", "shoes", "sneaker", "shopping", "ikea", "zara", "h and m")) return pickCat(["perfume", "shopping"]);
+    if (has("salon", "barber", "haircut")) return pickCat(["shopping", "miscellaneous"]);
+    return null;
+  }
+  function mostUsedCat() {
+    var counts = {}, best = null, bestN = 0;
+    txs.forEach(function (t) {
+      if (t.amount < 0 && CATS[t.cat] && t.cat !== "income") {
+        counts[t.cat] = (counts[t.cat] || 0) + 1;
+        if (counts[t.cat] > bestN) { bestN = counts[t.cat]; best = t.cat; }
+      }
+    });
+    return best;
+  }
+  /* Pre-V2 data (e.g. a Dime import) already categorised these merchants
+     once — learn the rules from that history, most-used category wins. */
+  function seedRulesFromHistory() {
+    var byName = {};
+    txs.forEach(function (t) {
+      if (t.amount >= 0 || !t.name || !CATS[t.cat] || t.cat === "income") return;
+      var key = normMerchant(t.name);
+      if (!key) return;
+      byName[key] = byName[key] || { name: t.name, cats: {} };
+      byName[key].cats[t.cat] = (byName[key].cats[t.cat] || 0) + 1;
+    });
+    Object.keys(byName).forEach(function (key) {
+      if (merchantRules[key]) return;
+      var cats = byName[key].cats, best = null, bestN = -1;
+      Object.keys(cats).forEach(function (c) { if (cats[c] > bestN) { bestN = cats[c]; best = c; } });
+      if (best) merchantRules[key] = { name: byName[key].name, cat: best };
+    });
+  }
+  function addExpenseTx(name, amt, cat, note) {
+    var now = new Date();
+    var hh = now.getHours(), mm = ("0" + now.getMinutes()).slice(-2);
+    var ampm = hh >= 12 ? "pm" : "am"; hh = hh % 12 || 12;
+    var acct = ACCOUNTS.some(function (a) { return a.name === SET.defaultAccount; })
+      ? SET.defaultAccount : (ACCOUNTS.length ? ACCOUNTS[0].name : "");
+    var tx = {
+      id: nextId++, name: name, cat: cat,
+      date: now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2),
+      amount: -Math.round(Math.abs(amt) * 100) / 100,
+      account: acct, day: "Today", time: hh + ":" + mm + " " + ampm, recur: false
+    };
+    if (note) tx.note = note;
+    txs.unshift(tx);
+    return tx;
+  }
+
+  var pendingMerchant = null; /* { name, amt, note, sig } awaiting a category */
+  function closeMerchantSheet() {
+    pendingMerchant = null;
+    $("merchantScrim").classList.remove("show");
+    $("merchantSheet").classList.remove("show");
+  }
+  function confirmMerchant(cat) {
+    if (!pendingMerchant || !CATS[cat]) return;
+    var p = pendingMerchant;
+    saveRule(p.name, cat);
+    addExpenseTx(p.name, p.amt, cat, p.note);
+    lastIntake = { sig: p.sig, at: Date.now() };
+    closeMerchantSheet();
+    renderAll(); go("home"); feedback();
+    toast("Added " + fmt(p.amt) + " · " + p.name + " · " + CATS[cat].label + " — remembered");
+  }
+  function openMerchantSheet(name, amt, note, sig) {
+    pendingMerchant = { name: name, amt: amt, note: note, sig: sig };
+    var suggested = suggestCat(name) || mostUsedCat() || pickCat(["miscellaneous", "food"]);
+    var isGuess = !!suggestCat(name);
+    $("merchantAmt").innerHTML = "<small>" + SET.currency + "</small>" + fmtShort(amt);
+    $("merchantName").textContent = name;
+    $("merchantSub").textContent = (note && note !== name ? note + " · " : "") +
+      "First time from this merchant. Pick a category once — every future purchase here adds itself to it.";
+    $("merchantSuggestLbl").textContent = isGuess ? "Suggested category" : "Your most-used category";
+    $("merchantSuggest").innerHTML =
+      '<button class="suggest-btn" type="button" data-merchant-cat="' + suggested + '" aria-label="Add to ' + esc(CATS[suggested].label) + ' and remember this merchant">' +
+      '<span class="disc-ic" aria-hidden="true">' + icon(suggested) + "</span>" +
+      '<span class="meta"><span class="name">' + esc(CATS[suggested].label) + "</span>" +
+      '<span class="sub">' + (isGuess ? "Looks like " + esc(CATS[suggested].label.toLowerCase()) + " — " : "") +
+      "tap to add &amp; remember " + esc(name) + "</span></span>" +
+      '<span class="tick" aria-hidden="true">✓</span></button>';
+    $("merchantCats").innerHTML = ADD_CATS
+      .filter(function (k) { return k !== "income" && k !== suggested; })
+      .map(function (k) {
+        return '<button class="cat" type="button" data-merchant-cat="' + k + '" aria-pressed="false" aria-label="Add to ' + esc(CATS[k].label) + ' and remember this merchant">' +
+          '<span class="disc-ic">' + icon(k) + "</span>" + esc(CATS[k].label) + "</button>";
+      }).join("");
+    $("merchantScrim").classList.add("show");
+    $("merchantSheet").classList.add("show");
+    $("merchantSheet").scrollTop = 0;
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-merchant-cat]");
+    if (b) confirmMerchant(b.dataset.merchantCat);
+  });
+  $("merchantDismiss").addEventListener("click", function () {
+    closeMerchantSheet(); feedback();
+    toast("Skipped — nothing added");
+  });
+  $("merchantScrim").addEventListener("click", closeMerchantSheet);
+
+  /* iOS Shortcuts Transaction automation opens:
+     app.html?amount=45.50&merchant=ENOC   (a / m / note also accepted) */
+  var intakeHandled = false;
+  function handleIntake() {
+    if (intakeHandled) return;
+    intakeHandled = true;
+    var params;
+    try { params = new URLSearchParams(window.location.search); } catch (e) { return; }
+    var rawAmt = params.get("amount") || params.get("a") || "";
+    var merchant = (params.get("merchant") || params.get("m") || "").trim();
+    var note = (params.get("note") || "").trim();
+    if (!rawAmt && !merchant && !note) return;
+    try { history.replaceState(null, "", window.location.pathname + window.location.hash); } catch (e) {}
+    var amt = parseFloat(String(rawAmt).replace(/[^0-9.]/g, ""));
+    var name = merchant || note;
+    if (!(amt > 0) || !name) {
+      /* half an intake: open Add prefilled rather than guessing */
+      if (amt > 0) $("amountInput").value = amt;
+      if (name) $("titleInput").value = name;
+      state.type = "expense";
+      openSheet(); syncSheet(); syncCatHint();
+      return;
+    }
+    var sig = normMerchant(name) + "|" + amt.toFixed(2);
+    if (lastIntake && lastIntake.sig === sig && Date.now() - lastIntake.at < 120000) {
+      toast("Already added — duplicate ignored");
+      return;
+    }
+    var rule = findRule(name);
+    if (rule) {
+      addExpenseTx(name, amt, rule.cat, note && note !== name ? note : "");
+      lastIntake = { sig: sig, at: Date.now() };
+      renderAll(); go("home"); feedback();
+      toast("Added " + fmt(amt) + " · " + name + " · " + CATS[rule.cat].label);
+    } else {
+      openMerchantSheet(name, amt, note, sig);
+    }
+  }
+
+  /* settings: merchant rules list + Shortcut URL copy */
+  function renderMerchantRules() {
+    var keys = Object.keys(merchantRules)
+      .filter(function (k) { return CATS[merchantRules[k].cat]; })
+      .sort(function (a, b) { return merchantRules[a].name.toLowerCase() < merchantRules[b].name.toLowerCase() ? -1 : 1; });
+    $("rulesSub").textContent = keys.length
+      ? keys.length + (keys.length === 1 ? " merchant remembered" : " merchants remembered")
+      : "none yet";
+    $("merchantRules").innerHTML = keys.length ? keys.map(function (k) {
+      var r = merchantRules[k];
+      return '<div class="setrow" data-search="merchant rule ' + esc(r.name.toLowerCase()) + " " + esc(CATS[r.cat].label.toLowerCase()) + '">' +
+        catDisc(r.cat) +
+        '<span class="smeta"><span class="sname">' + esc(r.name) + "</span>" +
+        '<span class="ssub">→ ' + esc(CATS[r.cat].label) + " · auto-added every time</span></span>" +
+        '<button class="delacct" type="button" data-rule-del="' + esc(k) + '" aria-label="Forget rule for ' + esc(r.name) + '">✕</button></div>';
+    }).join("")
+    : '<div class="setrow" data-search="merchant rules none"><span class="smeta"><span class="sname">No merchant rules yet</span>' +
+      '<span class="ssub">Categorise a merchant once — from Apple Pay or by hand — and it sticks here.</span></span></div>';
+  }
+  document.addEventListener("click", function (e) {
+    var del = e.target.closest("[data-rule-del]");
+    if (!del) return;
+    var gone = merchantRules[del.dataset.ruleDel];
+    delete merchantRules[del.dataset.ruleDel];
+    renderSettings(); save(); feedback();
+    toast("Forgot " + (gone ? gone.name : "merchant") + " — it will ask next time");
+  });
+  $("copyShortcutBtn").addEventListener("click", function () {
+    var url = "https://cosmo-builds.github.io/glass-budget/app.html?amount=[Amount]&merchant=[Merchant]";
+    function done() { feedback(); toast("Shortcut URL copied"); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { toast(url); });
+    } else toast(url);
   });
 
   /* greeting by local time */
@@ -2392,6 +2706,7 @@
   }
 
   load();
+  if (!rulesLoaded && txs.length) seedRulesFromHistory();
   $("profileName").value = SET.profileName || "ajmal";
   var nowInit = new Date();
   var isoDay = function (d) {
@@ -2406,6 +2721,7 @@
   syncGreeting();
   renderAll();
   if (SET.faceId) $("lockScreen").classList.add("show");
+  handleIntake();
 })();
 </script>
 </body>
