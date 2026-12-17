@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>A.M.M — Ajmal's Money Manager</title>
@@ -1361,6 +1361,22 @@
       rgba(10,10,10,.022) 0, rgba(10,10,10,.022) 1px,
       transparent 1px, transparent 5px);
   }
+  /* ---------- V3.5 · no double-tap / focus zoom (app feel in WKWebView) ----------
+     touch-action:manipulation kills the double-tap zoom gesture (and the
+     tap delay); viewport maximum-scale/user-scalable lock the rest.
+     Swipe rows (.tx-swipe .tx pan-y), sheet grabs and the logger keep
+     their own touch-action — those selectors outrank the ones below. */
+  html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  button, a, input, select, textarea, summary, label, [role="button"] { touch-action: manipulation; }
+  /* iOS zooms the page when a focused field's text is under 16px.
+     Every field sits at 16px or above; the big display fields
+     (amount, profile name, PIN, log note) keep their larger sizes. */
+  input, select, textarea { font-size: 16px; }
+  .search input, .field input, .ins-custom input,
+  .setrow select, .setrow input[type="time"],
+  .addrow input, .addrow select, .pinset input,
+  .transfer-field select, .transfer-field input,
+  .home-acct, .fx-input { font-size: 16px; }
 </style>
 </head>
 <body>
@@ -1907,7 +1923,7 @@
                   <div class="setrow" data-search="version about amm ajmals money manager">
                     <span class="about-logo amm-logo" aria-hidden="true"><svg class="amm-crown" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 8.5 7.2 12 12 5.5 16.8 12 21 8.5 19.4 17.5H4.6L3 8.5Z"/></svg><span class="amm-word">amm.</span></span>
                     <span class="smeta"><span class="sname">A.M.M</span><span class="ssub">Ajmal's Money Manager</span></span>
-                    <span class="sval" id="versionLabel">V3.4</span>
+                    <span class="sval" id="versionLabel">V3.5</span>
                   </div>
                   <div class="setrow" data-search="made for ajmal">
                     <span class="smeta"><span class="sname">Made for</span><span class="ssub">One person, no accounts, no ads</span></span>
@@ -2123,7 +2139,13 @@
   "use strict";
 
   /* Bump on every preview build; shown in Settings -> About. */
-  var VERSION = "V3.4";
+  var VERSION = "V3.5";
+
+  /* V3.5: app, not a web page — no pinch/double-tap zoom in WKWebView.
+     CSS touch-action + viewport do most of it; this stops iOS's
+     gesturestart pinch where the viewport lock is ignored. */
+  document.addEventListener("gesturestart", function (e) { e.preventDefault(); }, { passive: false });
+  document.addEventListener("dblclick", function (e) { e.preventDefault(); }, { passive: false });
 
   var ICONS = {
     food:      '<path d="M7 3v7M4.5 3v4a2.5 2.5 0 0 0 5 0V3M7 13v8M17.5 3c-1.8 1.6-2.7 4-2.7 6.2 0 2 .9 3.3 2.7 3.3V21"/>',

@@ -30,8 +30,8 @@ targets:
       base:
         # Same bundle ID as the installed build, so his saved data carries over.
         PRODUCT_BUNDLE_IDENTIFIER: com.ajmal.glassbudget
-        MARKETING_VERSION: "3.4"
-        CURRENT_PROJECT_VERSION: "26"
+        MARKETING_VERSION: "3.5"
+        CURRENT_PROJECT_VERSION: "27"
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: NO
