@@ -16,22 +16,28 @@ targets:
     info:
       path: Info.plist
       properties:
-        CFBundleDisplayName: "A.M.M"
+        CFBundleDisplayName: "Fils"
+        NSFaceIDUsageDescription: "Unlock Fils with Face ID"
         CFBundleURLTypes:
           - CFBundleURLName: com.ajmal.glassbudget
             CFBundleURLSchemes:
+              - fils
               - amm
         UILaunchStoryboardName: ""
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        UIViewControllerBasedStatusBarAppearance: false
     settings:
       base:
-        # Same bundle ID as the installed build, so his saved data carries over.
         PRODUCT_BUNDLE_IDENTIFIER: com.ajmal.glassbudget
-        MARKETING_VERSION: "3.5"
-        CURRENT_PROJECT_VERSION: "27"
-        TARGETED_DEVICE_FAMILY: "1"
+        PRODUCT_NAME: GlassBudget
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1"
+        MARKETING_VERSION: "3.6"
+        CURRENT_PROJECT_VERSION: "28"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
