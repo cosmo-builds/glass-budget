@@ -8,7 +8,8 @@ extension Notification.Name {
     static let ammOpenURL = Notification.Name("ammOpenURL")
 }
 
-/* Native Face ID lock preference. Default OFF: only the Fils settings toggle turns it on (synced via the ammFaceID bridge), never the shell on its own. */ private enum FaceIDLock { static let enabledKey = "filsFaceIDEnabled"; static var isEnabled: Bool { UserDefaults.standard.bool(forKey: enabledKey) }; static func setEnabled(_ enabled: Bool) { UserDefaults.standard.set(enabled, forKey: enabledKey) } } struct ContentView: View {
+/* Native Face ID lock preference. Default OFF: only the Fils settings toggle turns it on (synced via the ammFaceID bridge), never the shell on its own. */ private enum FaceIDLock { static let enabledKey = "filsFaceIDEnabled"; static var isEnabled: Bool { UserDefaults.standard.bool(forKey: enabledKey) }; static func setEnabled(_ enabled: Bool) { UserDefaults.standard.set(enabled, forKey: enabledKey) } } 
+struct ContentView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var lockEnabled = FaceIDLock.isEnabled; @State private var isUnlocked = !FaceIDLock.isEnabled
     @State private var isAuthenticating = false
