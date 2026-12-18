@@ -6214,7 +6214,7 @@
     }, 60000);
   }
 
-  /* WebAuthn helpers */
+  /* Native lock sync: Fils settings is the source of truth and the shell     mirrors it. Syncing never scans; only "authenticate" does. */  function syncNativeFaceID() {    if (!nativeFaceID()) return;    try { window.webkit.messageHandlers.ammFaceID.postMessage({ action: "setEnabled", enabled: !!SET.faceId }); } catch (e) {}  }  /* In the native app the shell owns the Face ID lock (one scan), so the     in-page lock must not prompt again. PIN-only and web keep the page lock. */  function lockNeeded() {    if (nativeFaceID() && SET.faceId) return false;    return !!(SET.faceId || SET.pin);  }   /* WebAuthn helpers */
   function b64url(buf) {
     var bytes = new Uint8Array(buf), str = "";
     for (var i = 0; i < bytes.length; i++) str += String.fromCharCode(bytes[i]);
@@ -6289,7 +6289,7 @@
     if (SET.faceId) {
       SET.faceId = false; SET.faceIdCred = "";
       faceBusy = false; facePending = null;
-      syncSettings(); save(); toast("Face ID lock off");
+      syncSettings(); save(); syncNativeFaceID(); toast("Face ID lock off");
       done(false);
       return;
     }
@@ -6304,7 +6304,7 @@
         SET.faceId = false; SET.faceIdCred = "";
         toast(faceErrorText(code));
       }
-      syncSettings(); save(); done(SET.faceId);
+      syncSettings(); save(); syncNativeFaceID(); done(SET.faceId);
     };
     if (nativeFaceID()) {
       faceBusy = true;
@@ -6410,7 +6410,7 @@
   /* IPA shell: call window.__ammLock() when the app backgrounds
      (scenePhase inactive/background) so returning needs Face ID again. */
   window.__ammLock = function () {
-    if ((SET.faceId || SET.pin) && !isLocked && SET.onboarded) showLock();
+    if (lockNeeded() && !isLocked && SET.onboarded) showLock();
   };
   /* Browser/PWA: re-lock after 30s in the background. */
   var hiddenAt = 0;
@@ -7474,7 +7474,7 @@
     SET.onboarded = true; save();
   }
   var intakeNow = /[?&](add|amount|merchant)=/.test(location.search);
-  if (SET.faceId || SET.pin) showLock();
+  syncNativeFaceID(); if (lockNeeded()) showLock();
   else if (!SET.onboarded && !intakeNow) showOnboarding();
   handleIntake();
   fetchFx();
