@@ -375,9 +375,9 @@ public class MainActivity extends Activity {
                     @Override public void onAuthenticationError(
                             int errorCode, CharSequence message) {
                         prompting = false;
-                        if (errorCode != BiometricPrompt.ERROR_USER_CANCELED
-                                && errorCode != BiometricPrompt.ERROR_NEGATIVE_BUTTON
-                                && errorCode != BiometricPrompt.ERROR_CANCELED) {
+                        if (errorCode != 10
+                                && errorCode != 13
+                                && errorCode != 5) {
                             Toast.makeText(MainActivity.this, message,
                                     Toast.LENGTH_LONG).show();
                         }
