@@ -1,41 +1,117 @@
 import SwiftUI
 import WebKit
 import UIKit
+import LocalAuthentication
+import UserNotifications
 
 extension Notification.Name {
     static let ammOpenURL = Notification.Name("ammOpenURL")
 }
 
 struct ContentView: View {
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var isUnlocked = false
+    @State private var isAuthenticating = false
+    @State private var authMessage = ""
+
     var body: some View {
-        WebView()
-            .ignoresSafeArea()
-            .background(Color.black)
-            .onOpenURL { url in
-                NotificationCenter.default.post(name: .ammOpenURL, object: url)
+        ZStack {
+            WebView(isUnlocked: isUnlocked)
+                .ignoresSafeArea()
+                .background(Color.black)
+            if !isUnlocked {
+                lockScreen
             }
+        }
+        .onOpenURL { url in
+            NotificationCenter.default.post(name: .ammOpenURL, object: url)
+            authenticate()
+        }
+        .onAppear {
+            UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { _, _ in }
+            authenticate()
+        }
+        .onChange(of: scenePhase) { phase in
+            if phase == .background {
+                isUnlocked = false
+            } else if phase == .active {
+                authenticate()
+            }
+        }
+    }
+
+    private var lockScreen: some View {
+        ZStack {
+            Color.black.ignoresSafeArea()
+            VStack(spacing: 18) {
+                Image(systemName: "faceid")
+                    .font(.system(size: 64, weight: .light))
+                    .foregroundColor(.white)
+                Text("Fils")
+                    .font(.system(size: 40, weight: .bold, design: .rounded))
+                    .foregroundColor(.white)
+                Text(authMessage.isEmpty ? "Locked. Unlock with Face ID to see your money." : authMessage)
+                    .font(.subheadline)
+                    .foregroundColor(.gray)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 32)
+                Button(action: authenticate) {
+                    Text(isAuthenticating ? "Unlocking..." : "Unlock with Face ID")
+                        .font(.headline)
+                        .foregroundColor(.black)
+                        .padding(.horizontal, 28)
+                        .padding(.vertical, 14)
+                        .background(Color.white)
+                        .clipShape(Capsule())
+                }
+                .disabled(isAuthenticating)
+            }
+        }
+    }
+
+    private func authenticate() {
+        guard !isUnlocked, !isAuthenticating else { return }
+        let context = LAContext()
+        context.localizedFallbackTitle = "Use Passcode"
+        var error: NSError?
+        guard context.canEvaluatePolicy(.deviceOwnerAuthentication, error: &error) else {
+            isUnlocked = true
+            return
+        }
+        isAuthenticating = true
+        context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Unlock Fils") { success, _ in
+            DispatchQueue.main.async {
+                isAuthenticating = false
+                if success {
+                    authMessage = ""
+                    isUnlocked = true
+                } else {
+                    authMessage = "Face ID did not match. Tap Unlock to try again, or use your passcode."
+                }
+            }
+        }
     }
 }
 
 struct WebView: UIViewRepresentable {
+    var isUnlocked: Bool
+
     func makeCoordinator() -> Coordinator { Coordinator() }
 
     func makeUIView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
-        // Default data store: localStorage (his money data) survives restarts
-        // and reinstalls over the same bundle ID.
         config.websiteDataStore = .default()
-        // Native haptic bridge: app.html posts {type: "save"|"delete", style: "light"}
-        // to window.webkit.messageHandlers.ammHaptic — only on log/delete.
-        config.userContentController.add(context.coordinator, name: "ammHaptic")
-        config.userContentController.add(context.coordinator, name: "glassBudgetHaptic")
-        config.userContentController.add(context.coordinator, name: "ammBackup")
-
+        let ucc = WKUserContentController()
+        ucc.add(context.coordinator, name: "notify")
+        ucc.add(context.coordinator, name: "haptic")
+        ucc.add(context.coordinator, name: "backup")
+        config.userContentController = ucc
         let webView = WKWebView(frame: .zero, configuration: config)
         webView.isOpaque = false
         webView.backgroundColor = .black
         webView.scrollView.backgroundColor = .black
-        webView.scrollView.bounces = false
+        webView.scrollView.contentInsetAdjustmentBehavior = .never
+        webView.navigationDelegate = context.coordinator
         context.coordinator.webView = webView
         context.coordinator.observeURLs()
         if let url = Bundle.main.url(forResource: "app", withExtension: "html") {
@@ -44,64 +120,152 @@ struct WebView: UIViewRepresentable {
         return webView
     }
 
-    func updateUIView(_ uiView: WKWebView, context: Context) {}
+    func updateUIView(_ uiView: WKWebView, context: Context) {
+        context.coordinator.setUnlocked(isUnlocked)
+    }
 
-    final class Coordinator: NSObject, WKScriptMessageHandler {
+    final class Coordinator: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
         weak var webView: WKWebView?
-        private var observer: NSObjectProtocol?
-        private var pendingJS: String?
+        private var unlocked = false
+        private var processing = false
+        private enum Action {
+            case js(String)
+            case intake([URLQueryItem])
+        }
+        private var queue: [Action] = []
 
         func observeURLs() {
-            observer = NotificationCenter.default.addObserver(
-                forName: .ammOpenURL, object: nil, queue: .main
-            ) { [weak self] note in
-                guard let url = note.object as? URL else { return }
-                // amm://add -> logger, amm://summary -> today's summary toast
-                let js: String
-                switch url.host?.lowercased() {
-                case "summary": js = "window.__ammDailySummary && window.__ammDailySummary();"
-                default: js = "window.__ammQuickAdd && window.__ammQuickAdd();"
-                }
-                guard let webView = self?.webView else { return }
-                if webView.isLoading {
-                    self?.pendingJS = js
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { [weak self] in
-                        if let pending = self?.pendingJS {
-                            self?.webView?.evaluateJavaScript(pending)
-                            self?.pendingJS = nil
-                        }
-                    }
-                } else {
-                    webView.evaluateJavaScript(js)
-                }
+            NotificationCenter.default.addObserver(forName: .ammOpenURL, object: nil, queue: .main) { [weak self] note in
+                guard let self, let url = note.object as? URL else { return }
+                self.handle(url: url)
             }
         }
 
-        func userContentController(
-            _ userContentController: WKUserContentController,
-            didReceive message: WKScriptMessage
-        ) {
-            if message.name == "ammBackup" {
-                // One file, overwritten each night: Documents/amm-backup.json
-                var json: String?
-                if let body = message.body as? String { json = body }
-                else if let body = message.body as? [String: Any],
-                        let data = try? JSONSerialization.data(withJSONObject: body),
-                        let str = String(data: data, encoding: .utf8) { json = str }
-                if let json,
-                   let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first {
-                    try? json.write(to: docs.appendingPathComponent("amm-backup.json"), atomically: true, encoding: .utf8)
+        func setUnlocked(_ value: Bool) {
+            let wasUnlocked = unlocked
+            unlocked = value
+            if value && !wasUnlocked {
+                drainPendingIntakes()
+            }
+            if value { processNext() }
+        }
+
+        private func handle(url: URL) {
+            let host = (url.host ?? "").lowercased()
+            let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            let allowed: Set<String> = ["amount", "merchant", "note", "type", "add"]
+            let intakeItems = items.filter { allowed.contains($0.name) && !($0.value ?? "").isEmpty }
+            if host == "summary" {
+                enqueue(.js("if(window.__ammDailySummary)window.__ammDailySummary();"))
+            } else if !intakeItems.isEmpty {
+                enqueue(.intake(intakeItems))
+            } else {
+                enqueue(.js("if(window.__ammQuickAdd)window.__ammQuickAdd();"))
+            }
+        }
+
+        private func drainPendingIntakes() {
+            let pending = UserDefaults.standard.array(forKey: "fils.pendingIntakes") as? [[String: String]] ?? []
+            guard !pending.isEmpty else { return }
+            UserDefaults.standard.removeObject(forKey: "fils.pendingIntakes")
+            let order = ["amount", "merchant", "note", "type", "add"]
+            for item in pending {
+                let items = order.compactMap { key -> URLQueryItem? in
+                    guard let value = item[key], !value.isEmpty else { return nil }
+                    return URLQueryItem(name: key, value: value)
                 }
-                return
+                if !items.isEmpty { queue.append(.intake(items)) }
             }
-            // Subtle only, per Ajmal: one light tap on log, slightly softer on delete.
-            var type = "save"
-            if let body = message.body as? [String: Any], let t = body["type"] as? String {
-                type = t
+        }
+
+        private func enqueue(_ action: Action) {
+            queue.append(action)
+            processNext()
+        }
+
+        private func processNext() {
+            guard unlocked, !processing, let webView, !webView.isLoading, !queue.isEmpty else { return }
+            processing = true
+            let action = queue.removeFirst()
+            switch action {
+            case .js(let script):
+                webView.evaluateJavaScript(script) { [weak self] _, _ in
+                    self?.processing = false
+                    self?.processNext()
+                }
+            case .intake(let items):
+                guard let fileURL = Bundle.main.url(forResource: "app", withExtension: "html"),
+                      var components = URLComponents(url: fileURL, resolvingAgainstBaseURL: false) else {
+                    processing = false
+                    processNext()
+                    return
+                }
+                components.queryItems = items
+                guard let intakeURL = components.url else {
+                    processing = false
+                    processNext()
+                    return
+                }
+                webView.loadFileURL(intakeURL, allowingReadAccessTo: fileURL.deletingLastPathComponent())
             }
-            let generator = UIImpactFeedbackGenerator(style: .light)
-            generator.prepare()
-            generator.impactOccurred(intensity: type == "delete" ? 0.45 : 0.6)
+        }
+
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            processing = false
+            if unlocked {
+                drainPendingIntakes()
+                processNext()
+            }
+        }
+
+        func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+            processing = false
+            processNext()
+        }
+
+        func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+            let body = message.body as? [String: Any] ?? [:]
+            switch message.name {
+            case "notify":
+                scheduleNotification(body: body)
+            case "backup":
+                backup(body: body)
+            case "haptic":
+                haptic(body: body)
+            default:
+                break
+            }
+        }
+
+        private func scheduleNotification(body: [String: Any]) {
+            let hour = body["hour"] as? Int ?? 21
+            let minute = body["minute"] as? Int ?? 0
+            let center = UNUserNotificationCenter.current()
+            center.removePendingNotificationRequests(withIdentifiers: ["amm-daily"])
+            let content = UNMutableNotificationContent()
+            content.title = "Fils"
+            content.body = "Tap to log today's spending."
+            content.sound = .default
+            var date = DateComponents()
+            date.hour = hour
+            date.minute = minute
+            let trigger = UNCalendarNotificationTrigger(dateMatching: date, repeats: true)
+            center.add(UNNotificationRequest(identifier: "amm-daily", content: content, trigger: trigger))
+        }
+
+        private func backup(body: [String: Any]) {
+            guard let json = body["json"] as? String else { return }
+            let file = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first?.appendingPathComponent("amm-backup.json")
+            if let file { try? json.write(to: file, atomically: true, encoding: .utf8) }
+        }
+
+        private func haptic(body: [String: Any]) {
+            let type = body["type"] as? String ?? "save"
+            if type == "delete" {
+                UINotificationFeedbackGenerator().notificationOccurred(.warning)
+            } else {
+                UIImpactFeedbackGenerator(style: .medium).impactOccurred(intensity: 0.5)
+            }
         }
     }
 }
