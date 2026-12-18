@@ -105,6 +105,7 @@ struct WebView: UIViewRepresentable {
         ucc.add(context.coordinator, name: "notify")
         ucc.add(context.coordinator, name: "haptic")
         ucc.add(context.coordinator, name: "backup")
+        ucc.add(context.coordinator, name: "ammFaceID")
         config.userContentController = ucc
         let webView = WKWebView(frame: .zero, configuration: config)
         webView.isOpaque = false
@@ -228,7 +229,9 @@ struct WebView: UIViewRepresentable {
             switch message.name {
             case "notify":
                 scheduleNotification(body: body)
-            case "backup":
+            case "ammFaceID":
+            handleFaceID(body: body)
+        case "backup":
                 backup(body: body)
             case "haptic":
                 haptic(body: body)
@@ -266,6 +269,46 @@ struct WebView: UIViewRepresentable {
             } else {
                 UIImpactFeedbackGenerator(style: .medium).impactOccurred(intensity: 0.5)
             }
+        }
+    }
+}
+
+// MARK: - Face ID bridge (ammFaceID)
+//
+// JS contract:
+//   window.webkit.messageHandlers.ammFaceID.postMessage({ action: "authenticate", reason: "Unlock AMM" })
+//   A plain string "authenticate", an empty object, or a missing reason also work;
+//   the reason defaults to "Unlock AMM".
+// The result is delivered back to JS in two ways:
+//   window.__ammFaceIDResult(success, errorMessageOrNull)
+//   window.dispatchEvent(new CustomEvent("ammFaceIDResult", { detail: { success: Bool, error: StringOrNull } }))
+// Authentication uses .deviceOwnerAuthentication, so Face ID / Touch ID is
+// offered first with device-passcode fallback. NSFaceIDUsageDescription is
+// declared in project.yml (Info.plist properties).
+extension WebView.Coordinator {
+    func handleFaceID(body: [String: Any]) {
+        let reason = (body["reason"] as? String) ?? "Unlock AMM"
+        let context = LAContext()
+        context.localizedFallbackTitle = "Use Passcode"
+        var error: NSError?
+        guard context.canEvaluatePolicy(.deviceOwnerAuthentication, error: &error) else {
+            sendFaceIDResult(success: false, error: error?.localizedDescription ?? "Authentication is not available on this device.")
+            return
+        }
+        context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason) { [weak self] success, authError in
+            DispatchQueue.main.async {
+                self?.sendFaceIDResult(success: success, error: success ? nil : (authError?.localizedDescription ?? "Authentication failed."))
+            }
+        }
+    }
+
+    private func sendFaceIDResult(success: Bool, error: String?) {
+        let payload: [String: Any] = ["success": success, "error": error ?? NSNull()]
+        guard let data = try? JSONSerialization.data(withJSONObject: payload),
+              let json = String(data: data, encoding: .utf8) else { return }
+        let js = "(function(d){if(window.__ammFaceIDResult){window.__ammFaceIDResult(d.success,d.error);}window.dispatchEvent(new CustomEvent('ammFaceIDResult',{detail:d}));})(\(json));"
+        DispatchQueue.main.async { [weak self] in
+            self?.webView?.evaluateJavaScript(js, completionHandler: nil)
         }
     }
 }
