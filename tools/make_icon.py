@@ -2,7 +2,7 @@
 
 Same style as the previous 'amm.' icon. Output is a 1024x1024 RGB PNG
 (no alpha, as required for the iOS marketing icon).
-Usage: python3 tools/generate_icon.py [font.ttf] [output.png]
+Usage: python3 tools/make_icon.py [font.ttf] [output.png]
 """
 import os
 import random
@@ -25,25 +25,25 @@ FONT_CANDIDATES = [
 def leather():
     random.seed(42)
     grad = Image.linear_gradient("L").resize((SIZE, SIZE))
-    top, bottom = (26, 26, 28), (5, 5, 6)
+    top, bottom = (18, 18, 20), (4, 4, 5)
     img = Image.composite(Image.new("RGB", (SIZE, SIZE), bottom),
                           Image.new("RGB", (SIZE, SIZE), top), grad)
     mottle = Image.effect_noise((128, 128), 40).resize((SIZE, SIZE), Image.BICUBIC)
     mottle = mottle.filter(ImageFilter.GaussianBlur(24))
-    img = Image.blend(img, Image.merge("RGB", (mottle, mottle, mottle)), 0.16)
+    img = Image.blend(img, Image.merge("RGB", (mottle, mottle, mottle)), 0.07)
     grain = Image.effect_noise((SIZE, SIZE), 34).filter(ImageFilter.GaussianBlur(0.7))
-    img = Image.blend(img, Image.merge("RGB", (grain, grain, grain)), 0.20)
+    img = Image.blend(img, Image.merge("RGB", (grain, grain, grain)), 0.09)
     overlay = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
     d = ImageDraw.Draw(overlay)
     for _ in range(9000):
         x, y = random.randrange(SIZE), random.randrange(SIZE)
         r = random.uniform(0.6, 2.4)
-        shade = random.choice([(0, 0, 0, 70), (70, 70, 74, 46), (42, 42, 46, 55)])
+        shade = random.choice([(0, 0, 0, 80), (58, 58, 62, 26), (36, 36, 40, 34)])
         d.ellipse([x - r, y - r, x + r, y + r], fill=shade)
     for _ in range(1400):
         x, y = random.randrange(SIZE), random.randrange(SIZE)
         length = random.uniform(4, 18)
-        shade = random.choice([(0, 0, 0, 60), (64, 64, 68, 38)])
+        shade = random.choice([(0, 0, 0, 70), (52, 52, 56, 22)])
         d.line([x, y, x + length * random.uniform(-1, 1), y + length * random.uniform(-1, 1)], fill=shade, width=1)
     overlay = overlay.filter(ImageFilter.GaussianBlur(0.6))
     img = Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
