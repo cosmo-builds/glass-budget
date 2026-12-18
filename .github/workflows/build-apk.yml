@@ -48,13 +48,13 @@ jobs:
           "$AAPT" dump permissions "$APK"
           # Fail the build if the APK does not contain the app itself.
           unzip -l "$APK" | grep -E "assets/app.html|classes.*\.dex"
-          cp "$APK" Fils-3.6.apk
+          cp "$APK" Fils-3.7.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Fils-android-apk
-          path: Fils-3.6.apk
+          path: Fils-3.7.apk
           if-no-files-found: error
           retention-days: 90
 
@@ -65,7 +65,7 @@ jobs:
             echo ""
             echo "Download **Fils-android-apk** from the Artifacts section "
             echo "at the bottom of this run, unzip it, and install "
-            echo "**Fils-3.6.apk** on your Android phone."
+            echo "**Fils-3.7.apk** on your Android phone."
             echo ""
             echo "First launch: allow notifications, and allow exact "
             echo "alarms when asked, so reminders arrive on time."
