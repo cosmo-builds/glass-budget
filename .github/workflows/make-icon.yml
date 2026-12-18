@@ -3,8 +3,8 @@ name: Generate app icon
 on:
   push:
     paths:
-      - tools/generate_icon.py
-      - .github/workflows/generate-icon.yml
+      - tools/make_icon.py
+      - .github/workflows/make-icon.yml
   workflow_dispatch:
 
 permissions:
@@ -20,7 +20,7 @@ jobs:
           python3 -m pip install --quiet pillow
           curl -fsSL -o PlayfairDisplay.ttf "https://github.com/google/fonts/raw/main/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf"
       - name: Generate fils app icon
-        run: python3 tools/generate_icon.py PlayfairDisplay.ttf
+        run: python3 tools/make_icon.py PlayfairDisplay.ttf
       - name: Commit icon if changed
         run: |
           git config user.name "github-actions[bot]"
