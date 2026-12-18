@@ -10,8 +10,8 @@ android {
         applicationId "com.ajmal.glassbudget"
         minSdk 28
         targetSdk 35
-        versionCode 29
-        versionName "3.6"
+        versionCode 30
+        versionName "3.7"
     }
 
     buildTypes {
@@ -44,9 +44,9 @@ tasks.register("copyAppIcon", Copy) {
     from(new File(rootProject.projectDir.parentFile,
             "Assets.xcassets/AppIcon.appiconset/icon-1024.png"))
     into(layout.projectDirectory.dir("src/main/res/drawable-nodpi"))
-    rename { "ic_launcher.png" }
+    rename { "ic_launcher_foreground.png" }
 }
 
-tasks.named("preBuild") {
-    dependsOn("copyAppHtml", "copyAppIcon")
+tasks.register("copyLegacyIcon", Copy) { from(new File(rootProject.projectDir.parentFile, "Assets.xcassets/AppIcon.appiconset/icon-1024.png")); into(layout.projectDirectory.dir("src/main/res/mipmap-xxxhdpi")); rename { "ic_launcher.png" } } tasks.named("preBuild") {
+    dependsOn("copyAppHtml", "copyAppIcon", "copyLegacyIcon")
 }
