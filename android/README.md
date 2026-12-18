@@ -10,7 +10,7 @@ to maintain. Edit `app.html`, push, and a new APK is built automatically.
 1. Open the **Actions** tab of this repository.
 2. Open the latest **Build Android APK** run.
 3. At the bottom, under **Artifacts**, download **Fils-android-apk**.
-4. Unzip it and install **Fils-3.6.apk** on your phone
+4. Unzip it and install **Fils-3.7.apk** on your phone
    (allow "install unknown apps" for your browser/file manager if asked).
 
 To build on demand: Actions -> Build Android APK -> **Run workflow**.
@@ -48,10 +48,10 @@ from the latest data synced from the app.
 
 - Native bridges app.html already expects: haptics, backup export via the
   share sheet, receipt-image sharing, and state sync.
-- The app's **Face ID** toggle becomes a native Android biometric lock
+- **Settings -> Security -> Biometric lock** is a native Android biometric lock (no Face ID / Shortcuts guide in the APK; Settings -> Automation shows the Android guide)
   (fingerprint / face, with device PIN fallback). It locks on launch and
   after 30 seconds in the background.
-- Deep links: `fils://add` and `amm://add` open the add-transaction sheet.
+- Automation: `fils://add?amount=25&merchant=Coffee` (Tasker / MacroDroid, NFC, widgets) opens the add sheet prefilled; see Settings -> Automation in the app. `amm://add` also works.
 - Backup import through the system file picker.
 
 ## Signing note
