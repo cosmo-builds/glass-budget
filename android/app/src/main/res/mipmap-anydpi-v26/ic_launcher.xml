@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The shared icon artwork has wide padding, so the foreground is
+     zoomed with a negative inset to make the logo fill the launcher
+     mask instead of appearing small. Android-only: the iOS icon
+     asset itself is unchanged. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_foreground" />
+    <foreground>
+        <inset
+            android:drawable="@drawable/ic_launcher_foreground"
+            android:inset="-26%" />
+    </foreground>
+</adaptive-icon>
