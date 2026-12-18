@@ -8,18 +8,18 @@ extension Notification.Name {
     static let ammOpenURL = Notification.Name("ammOpenURL")
 }
 
-struct ContentView: View {
+/* Native Face ID lock preference. Default OFF: only the Fils settings toggle turns it on (synced via the ammFaceID bridge), never the shell on its own. */ private enum FaceIDLock { static let enabledKey = "filsFaceIDEnabled"; static var isEnabled: Bool { UserDefaults.standard.bool(forKey: enabledKey) }; static func setEnabled(_ enabled: Bool) { UserDefaults.standard.set(enabled, forKey: enabledKey) } } struct ContentView: View {
     @Environment(\.scenePhase) private var scenePhase
-    @State private var isUnlocked = false
+    @State private var lockEnabled = FaceIDLock.isEnabled; @State private var isUnlocked = !FaceIDLock.isEnabled
     @State private var isAuthenticating = false
     @State private var authMessage = ""
 
     var body: some View {
         ZStack {
-            WebView(isUnlocked: isUnlocked)
+            WebView(isUnlocked: isUnlocked, onFaceIDEnabledChanged: { enabled in lockEnabled = enabled; if !enabled { isUnlocked = true } })
                 .ignoresSafeArea()
                 .background(Color.black)
-            if !isUnlocked {
+            if lockEnabled && !isUnlocked {
                 lockScreen
             }
         }
@@ -33,7 +33,7 @@ struct ContentView: View {
         }
         .onChange(of: scenePhase) { phase in
             if phase == .background {
-                isUnlocked = false
+                if lockEnabled { isUnlocked = false }
             } else if phase == .active {
                 authenticate()
             }
@@ -70,7 +70,7 @@ struct ContentView: View {
     }
 
     private func authenticate() {
-        guard !isUnlocked, !isAuthenticating else { return }
+        guard lockEnabled, !isUnlocked, !isAuthenticating else { return }
         let context = LAContext()
         context.localizedFallbackTitle = "Use Passcode"
         var error: NSError?
@@ -94,9 +94,9 @@ struct ContentView: View {
 }
 
 struct WebView: UIViewRepresentable {
-    var isUnlocked: Bool
+    var isUnlocked: Bool; var onFaceIDEnabledChanged: (Bool) -> Void = { _ in }
 
-    func makeCoordinator() -> Coordinator { Coordinator() }
+    func makeCoordinator() -> Coordinator { Coordinator(onFaceIDEnabledChanged: onFaceIDEnabledChanged) }
 
     func makeUIView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
@@ -121,11 +121,11 @@ struct WebView: UIViewRepresentable {
         return webView
     }
 
-    func updateUIView(_ uiView: WKWebView, context: Context) {
+    func updateUIView(_ uiView: WKWebView, context: Context) { context.coordinator.onFaceIDEnabledChanged = onFaceIDEnabledChanged;
         context.coordinator.setUnlocked(isUnlocked)
     }
 
-    final class Coordinator: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
+    final class Coordinator: NSObject, WKScriptMessageHandler, WKNavigationDelegate { var onFaceIDEnabledChanged: (Bool) -> Void; init(onFaceIDEnabledChanged: @escaping (Bool) -> Void = { _ in }) { self.onFaceIDEnabledChanged = onFaceIDEnabledChanged; super.init() }
         weak var webView: WKWebView?
         private var unlocked = false
         private var processing = false
@@ -276,7 +276,7 @@ struct WebView: UIViewRepresentable {
 // MARK: - Face ID bridge (ammFaceID)
 //
 // JS contract:
-//   window.webkit.messageHandlers.ammFaceID.postMessage({ action: "authenticate", reason: "Unlock AMM" })
+//   postMessage({ action: "authenticate", reason: "Unlock AMM" }) scans once; { action: "setEnabled", enabled: Bool } syncs the Fils settings toggle to the native lock (default OFF) without scanning and without a result callback.
 //   A plain string "authenticate", an empty object, or a missing reason also work;
 //   the reason defaults to "Unlock AMM".
 // The result is delivered back to JS in two ways:
@@ -286,7 +286,7 @@ struct WebView: UIViewRepresentable {
 // offered first with device-passcode fallback. NSFaceIDUsageDescription is
 // declared in project.yml (Info.plist properties).
 extension WebView.Coordinator {
-    func handleFaceID(body: [String: Any]) {
+    func handleFaceID(body: [String: Any]) { if (body["action"] as? String) == "setEnabled" { let enabled = (body["enabled"] as? Bool) ?? false; FaceIDLock.setEnabled(enabled); DispatchQueue.main.async { [weak self] in self?.onFaceIDEnabledChanged(enabled) }; return }
         let reason = (body["reason"] as? String) ?? "Unlock AMM"
         let context = LAContext()
         context.localizedFallbackTitle = "Use Passcode"
