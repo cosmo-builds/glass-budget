@@ -1,0 +1,52 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.ajmal.glassbudget"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.ajmal.glassbudget"
+        minSdk 28
+        targetSdk 35
+        versionCode 29
+        versionName "3.6"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Signed with the debug key so the APK from GitHub Actions
+            // can be installed directly (sideload). See android/README.md.
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// The Android app runs the exact same app.html as the iOS app and the web
+// version. It is copied from the repository root at build time, so there
+// is only one copy of the app to maintain.
+tasks.register("copyAppHtml", Copy) {
+    from(rootProject.projectDir.parentFile) {
+        include "app.html"
+    }
+    into(layout.projectDirectory.dir("src/main/assets"))
+}
+
+// Reuse the existing iOS app icon as the Android launcher icon.
+tasks.register("copyAppIcon", Copy) {
+    from(new File(rootProject.projectDir.parentFile,
+            "Assets.xcassets/AppIcon.appiconset/icon-1024.png"))
+    into(layout.projectDirectory.dir("src/main/res/drawable-nodpi"))
+    rename { "ic_launcher.png" }
+}
+
+tasks.named("preBuild") {
+    dependsOn("copyAppHtml", "copyAppIcon")
+}
