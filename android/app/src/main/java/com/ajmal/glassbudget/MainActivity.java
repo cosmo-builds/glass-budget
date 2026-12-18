@@ -187,9 +187,9 @@ public class MainActivity extends Activity {
             int head = html.toLowerCase().indexOf("<head");
             int headEnd = head >= 0 ? html.indexOf('>', head) : -1;
             if (headEnd >= 0) {
-                html = html.substring(0, headEnd + 1) + SHIM + html.substring(headEnd + 1);
+                html = html.substring(0, headEnd + 1) + SHIM + AndroidGuide.SCRIPT + html.substring(headEnd + 1);
             } else {
-                html = SHIM + html;
+                html = SHIM + AndroidGuide.SCRIPT + html;
             }
             webView.loadDataWithBaseURL("file:///android_asset/", html,
                     "text/html", "UTF-8", null);
@@ -211,8 +211,8 @@ public class MainActivity extends Activity {
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
             pendingAdd = false;
             webView.evaluateJavascript(
-                    "(function(){var b=document.getElementById('addBtn')"
-                    + "||document.querySelector('[data-add]');if(b)b.click();})()",
+                    AndroidGuide.addCall(getIntent())
+                    ,
                     null);
         }, 450);
     }
